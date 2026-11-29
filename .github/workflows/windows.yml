@@ -18,14 +18,15 @@ concurrency:
   group: windows-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  PYTHONUTF8: '1'
+  # Hosted Windows runners use a virtual GPU that Chromium blocklists.
+  QTWEBENGINE_CHROMIUM_FLAGS: '--ignore-gpu-blocklist'
+
 jobs:
-  test-and-build:
+  unit-tests:
     runs-on: windows-latest
     timeout-minutes: 45
-    env:
-      PYTHONUTF8: '1'
-      # Hosted Windows runners use a virtual GPU that Chromium blocklists.
-      QTWEBENGINE_CHROMIUM_FLAGS: '--ignore-gpu-blocklist'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -68,6 +69,34 @@ jobs:
           New-Item -ItemType Directory -Force $env:TEMP | Out-Null
           python -m unittest discover -s app/tests -v 2>&1 | Tee-Object -FilePath work/unit-tests.log
           if ($LASTEXITCODE -ne 0) { throw 'Regression tests failed' }
+      - uses: actions/upload-artifact@v7.0.1
+        if: always()
+        with:
+          name: LCSC3D-unit-verification
+          path: |
+            work/unit-tests.log
+            work/material-preflight/*.json
+            work/material-preflight/*.png
+            work/material-preflight/*.log
+            work/material-preflight/logs/*.log
+          if-no-files-found: error
+
+  build-and-accept:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            app/requirements.txt
+            app/requirements-test.txt
+      - name: Install dependencies
+        run: python -m pip install -r app/requirements-test.txt
       - name: Build portable application
         working-directory: app
         run: python -m PyInstaller --noconfirm --clean LCSC3D.spec
@@ -92,11 +121,6 @@ jobs:
         with:
           name: LCSC3D-verification
           path: |
-            work/unit-tests.log
-            work/material-preflight/*.json
-            work/material-preflight/*.png
-            work/material-preflight/*.log
-            work/material-preflight/logs/*.log
             work/release-verification/**/*.log
             work/release-verification/**/*verification.json
             work/release-verification/material-ui/LocalAppData/LCSC3D/verification/*.png
@@ -115,3 +139,26 @@ jobs:
             outputs/pdf-verification.json
             outputs/progress-verification.json
           if-no-files-found: error
+
+  test-and-build:
+    name: test-and-build
+    needs: [unit-tests, build-and-accept]
+    if: always()
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check job results
+        env:
+          UNIT_TESTS_RESULT: ${{ needs.unit-tests.result }}
+          BUILD_AND_ACCEPT_RESULT: ${{ needs.build-and-accept.result }}
+        run: |
+          $failed = $false
+          if ($env:UNIT_TESTS_RESULT -cne 'success') {
+            Write-Host "unit-tests result: '$env:UNIT_TESTS_RESULT'"
+            $failed = $true
+          }
+          if ($env:BUILD_AND_ACCEPT_RESULT -cne 'success') {
+            Write-Host "build-and-accept result: '$env:BUILD_AND_ACCEPT_RESULT'"
+            $failed = $true
+          }
+          if ($failed) { exit 1 }
