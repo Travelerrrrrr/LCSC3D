@@ -156,7 +156,13 @@ def main():
             reference = model_reference(json.loads(source.read_text('utf-8')))
             api = NetworkApi(use_cache=False)
             record_model_retry = partial(record_retry, 'verify_model_delivery')
-            step = retry_network(lambda: api.get_step_3d_model(reference.uuid), label='models: STEP C2765186',
+            # TEMP reverse check, never merge
+            def download_step():
+                data = api.get_step_3d_model(reference.uuid)
+                assert data.startswith(b'REVERSE-CHECK-NOT-STEP'), 'Reverse check: intentional assertion failure inside retried operation; never merge'
+                return data
+
+            step = retry_network(download_step, label='models: STEP C2765186',
                                  on_retry=record_model_retry)
             (model_fixtures / 'source.step').write_bytes(step)
             obj = retry_network(lambda: api.get_raw_3d_model_obj(reference.uuid), label='models: OBJ C2765186',
