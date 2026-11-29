@@ -1,6 +1,8 @@
 """Gate a Windows release on isolated frozen-app acceptance and source equality."""
 import argparse
+from functools import partial
 import hashlib
+from itertools import count
 import json
 import os
 from pathlib import Path
@@ -11,7 +13,20 @@ import sys
 import time
 import traceback
 
+from network_retry import classify_report_error, retry_network
+
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def classify_frozen_error(error):
+    if not isinstance(error, RuntimeError) or not hasattr(error, 'report_path'):
+        return None
+    try:
+        data = json.loads(error.report_path.read_text('utf-8'))
+    except (OSError, ValueError, RecursionError):
+        return None
+    detail = data.get('error') if isinstance(data, dict) else None
+    return classify_report_error(detail) if isinstance(detail, str) else None
 
 
 def main():
@@ -55,8 +70,8 @@ def main():
             report['errors'].append(dict(name=name, error=str(error)))
             traceback.print_exc()
 
-    def frozen(name, flag, filename, timeout=180):
-        case = work / name
+    def frozen(name, flag, filename, timeout=180, *, directory_suffix=''):
+        case = work / (name + directory_suffix)
         application, cwd = case / 'application', case / 'cwd'
         destination = case / 'LocalAppData/LCSC3D/verification'
         for folder in (application, cwd, destination, case / 'AppData'):
@@ -84,8 +99,10 @@ def main():
             for log in (case / 'stdout.log', *sorted((destination / 'logs').glob('LCSC3D-crash-*.log'))):
                 if log.is_file():
                     print(log.read_text('utf-8', errors='replace')[-12000:], flush=True)
-            raise RuntimeError(f'{name} exited {result.returncode} (0x{result.returncode & 0xffffffff:08X}); '
-                               f'report_present={report_path.is_file()}')
+            error = RuntimeError(f'{name} exited {result.returncode} (0x{result.returncode & 0xffffffff:08X}); '
+                                 f'report_present={report_path.is_file()}')
+            error.report_path = report_path
+            raise error
         data = json.loads(report_path.read_text('utf-8'))
         assert result.returncode == 0 and data['success'] and data['frozen'], data
         assert data['version'] == version, data
@@ -95,6 +112,21 @@ def main():
         copy.unlink()
         report['cases'].append(dict(name=name, seconds=round(time.monotonic() - started, 2),
                                     clean_exe_and_cwd=True, system_path_only=True))
+
+    def record_retry(name, number, reason, delay):
+        report.setdefault('network_retries', []).append(
+            dict(name=name, attempt=number, reason=reason, delay_seconds=delay))
+
+    def live_frozen(name, flag, filename):
+        retries = count()
+
+        def operation():
+            index = next(retries)
+            suffix = f'-retry{index}' if index else ''
+            return frozen(name, flag, filename, directory_suffix=suffix)
+
+        retry_network(operation, label=name, classify_error=classify_frozen_error,
+                      on_retry=partial(record_retry, name))
 
     try:
         for name, flag, filename in (
@@ -107,10 +139,11 @@ def main():
             ('material-ui', '--self-test-material', 'material-verification.json'),
             ('live-resources', '--self-test-resources', 'verification.json'),
             ('live-catalog', '--self-test-catalog-live', 'catalog-live-verification.json')):
-            attempt(name, lambda: frozen(name, flag, filename))
+            run_frozen = live_frozen if name in ('live-resources', 'live-catalog') else frozen
+            attempt(name, lambda: run_frozen(name, flag, filename))
         attempt('commerce', lambda: script('verify_commerce_delivery', '--exe', executable, '--verify-dir', work / 'commerce'))
         attempt('progress', lambda: script('verify_progress_delivery', '--exe', executable, '--verify-dir', work / 'progress'))
-        # Public model bytes are downloaded once, then all placement/export cases
+        # Public model bytes are downloaded first, then all placement/export cases
         # run offline. No saved account or login is used.
         def models():
             sys.path.insert(0, str(ROOT / 'app'))
@@ -122,8 +155,13 @@ def main():
             shutil.copyfile(source, model_fixtures / source.name)
             reference = model_reference(json.loads(source.read_text('utf-8')))
             api = NetworkApi(use_cache=False)
-            (model_fixtures / 'source.step').write_bytes(api.get_step_3d_model(reference.uuid))
-            (model_fixtures / 'source.obj').write_text(api.get_raw_3d_model_obj(reference.uuid), 'utf-8')
+            record_model_retry = partial(record_retry, 'verify_model_delivery')
+            step = retry_network(lambda: api.get_step_3d_model(reference.uuid), label='models: STEP C2765186',
+                                 on_retry=record_model_retry)
+            (model_fixtures / 'source.step').write_bytes(step)
+            obj = retry_network(lambda: api.get_raw_3d_model_obj(reference.uuid), label='models: OBJ C2765186',
+                                on_retry=record_model_retry)
+            (model_fixtures / 'source.obj').write_text(obj, 'utf-8')
             script('verify_model_delivery', '--exe', executable, '--fixtures', model_fixtures, '--verify-dir', work / 'models')
         attempt('models', models)
         attempt('portable', lambda: script('verify_portable', '--output-dir', outputs, '--verify-dir', work / '便携验证'))
