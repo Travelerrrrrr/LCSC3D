@@ -38,6 +38,10 @@ jobs:
           cache-dependency-path: |
             app/requirements.txt
             app/requirements-test.txt
+      - name: Classify change scope
+        id: scope
+        continue-on-error: true
+        run: python scripts/ci_docs_only.py --event "${{ github.event_name }}" --github-output $env:GITHUB_OUTPUT
       - name: Source ZIP preflight
         timeout-minutes: 2
         run: |
@@ -46,8 +50,10 @@ jobs:
           python scripts/verify_release_assets.py --source-only --directory work/source-preflight --commit $env:GITHUB_SHA
           if ($LASTEXITCODE -ne 0) { throw 'Source ZIP preflight failed' }
       - name: Install dependencies
+        if: steps.scope.outputs.docs_only != 'true'
         run: python -m pip install -r app/requirements-test.txt
       - name: Run Material UI preflight
+        if: steps.scope.outputs.docs_only != 'true'
         timeout-minutes: 5
         shell: pwsh
         run: |
@@ -60,6 +66,7 @@ jobs:
           $report = Get-Content (Join-Path $verification 'material-verification.json') -Raw | ConvertFrom-Json
           if (-not $report.success) { throw 'Material UI verification failed' }
       - name: Run regression tests
+        if: steps.scope.outputs.docs_only != 'true'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force work | Out-Null
@@ -70,7 +77,7 @@ jobs:
           python -m unittest discover -s app/tests -v 2>&1 | Tee-Object -FilePath work/unit-tests.log
           if ($LASTEXITCODE -ne 0) { throw 'Regression tests failed' }
       - uses: actions/upload-artifact@v7.0.1
-        if: always()
+        if: always() && steps.scope.outputs.docs_only != 'true'
         with:
           name: LCSC3D-unit-verification
           path: |
@@ -80,6 +87,10 @@ jobs:
             work/material-preflight/*.log
             work/material-preflight/logs/*.log
           if-no-files-found: error
+      - name: Docs-only summary
+        if: steps.scope.outputs.docs_only == 'true'
+        run: |
+          Write-Host 'Docs-only PR: heavy steps skipped; source ZIP preflight still enforced'
 
   build-and-accept:
     runs-on: windows-latest
@@ -95,14 +106,22 @@ jobs:
           cache-dependency-path: |
             app/requirements.txt
             app/requirements-test.txt
+      - name: Classify change scope
+        id: scope
+        continue-on-error: true
+        run: python scripts/ci_docs_only.py --event "${{ github.event_name }}" --github-output $env:GITHUB_OUTPUT
       - name: Install dependencies
+        if: steps.scope.outputs.docs_only != 'true'
         run: python -m pip install -r app/requirements-test.txt
       - name: Build portable application
+        if: steps.scope.outputs.docs_only != 'true'
         working-directory: app
         run: python -m PyInstaller --noconfirm --clean LCSC3D.spec
       - name: Verify final executable and package release assets
+        if: steps.scope.outputs.docs_only != 'true'
         run: python scripts/verify_release.py
       - name: Preserve and validate release evidence
+        if: steps.scope.outputs.docs_only != 'true'
         run: |
           Copy-Item -LiteralPath work/release-verification/release-verification.json -Destination outputs/release-verification.json
           Copy-Item -LiteralPath work/release-verification/pdf-downloads/LocalAppData/LCSC3D/verification/pdf-verification.json -Destination outputs/pdf-verification.json
@@ -112,12 +131,13 @@ jobs:
           python scripts/verify_release_assets.py --directory outputs --version $version --commit $env:GITHUB_SHA --report work/release-verification/publish-verification.json
           if ($LASTEXITCODE -ne 0) { throw 'Release asset verification failed' }
       - uses: actions/upload-artifact@v7.0.1
+        if: steps.scope.outputs.docs_only != 'true'
         with:
           name: LCSC3D-Windows-x64
           path: outputs/LCSC3D.exe
           if-no-files-found: error
       - uses: actions/upload-artifact@v7.0.1
-        if: always()
+        if: always() && steps.scope.outputs.docs_only != 'true'
         with:
           name: LCSC3D-verification
           path: |
@@ -128,6 +148,7 @@ jobs:
             work/release-verification/progress/LocalAppData/LCSC3D/verification/*.png
           if-no-files-found: error
       - uses: actions/upload-artifact@v7.0.1
+        if: steps.scope.outputs.docs_only != 'true'
         with:
           name: LCSC3D-release-assets
           path: |
@@ -139,6 +160,10 @@ jobs:
             outputs/pdf-verification.json
             outputs/progress-verification.json
           if-no-files-found: error
+      - name: Docs-only summary
+        if: steps.scope.outputs.docs_only == 'true'
+        run: |
+          Write-Host 'Docs-only PR: heavy steps skipped'
 
   test-and-build:
     name: test-and-build
