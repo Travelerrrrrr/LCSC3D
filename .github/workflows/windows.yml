@@ -3,7 +3,6 @@ name: Windows build
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -28,10 +27,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
           cache: pip
@@ -76,7 +75,7 @@ jobs:
           New-Item -ItemType Directory -Force $env:TEMP | Out-Null
           python -m unittest discover -s app/tests -v 2>&1 | Tee-Object -FilePath work/unit-tests.log
           if ($LASTEXITCODE -ne 0) { throw 'Regression tests failed' }
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always() && steps.scope.outputs.docs_only != 'true'
         with:
           name: LCSC3D-unit-verification
@@ -87,6 +86,7 @@ jobs:
             work/material-preflight/*.log
             work/material-preflight/logs/*.log
           if-no-files-found: error
+          retention-days: ${{ github.event_name == 'pull_request' && 14 || 90 }}
       - name: Docs-only summary
         if: steps.scope.outputs.docs_only == 'true'
         run: |
@@ -96,10 +96,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v7.0.0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
           cache: pip
@@ -130,13 +130,7 @@ jobs:
           $version = $versionMatch.Matches[0].Groups[1].Value
           python scripts/verify_release_assets.py --directory outputs --version $version --commit $env:GITHUB_SHA --report work/release-verification/publish-verification.json
           if ($LASTEXITCODE -ne 0) { throw 'Release asset verification failed' }
-      - uses: actions/upload-artifact@v7.0.1
-        if: steps.scope.outputs.docs_only != 'true'
-        with:
-          name: LCSC3D-Windows-x64
-          path: outputs/LCSC3D.exe
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v7.0.1
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: always() && steps.scope.outputs.docs_only != 'true'
         with:
           name: LCSC3D-verification
@@ -147,7 +141,8 @@ jobs:
             work/release-verification/pdf-downloads/LocalAppData/LCSC3D/verification/*.png
             work/release-verification/progress/LocalAppData/LCSC3D/verification/*.png
           if-no-files-found: error
-      - uses: actions/upload-artifact@v7.0.1
+          retention-days: ${{ github.event_name == 'pull_request' && 14 || 90 }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: steps.scope.outputs.docs_only != 'true'
         with:
           name: LCSC3D-release-assets
@@ -160,6 +155,7 @@ jobs:
             outputs/pdf-verification.json
             outputs/progress-verification.json
           if-no-files-found: error
+          retention-days: ${{ github.event_name == 'pull_request' && 14 || 90 }}
       - name: Docs-only summary
         if: steps.scope.outputs.docs_only == 'true'
         run: |
