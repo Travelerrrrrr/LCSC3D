@@ -1,0 +1,9 @@
+{"success": true, "code": 0,
+  "result": {
+    "title": "4D03WGJ0102T5E",
+    "dataStr": {"head": {"c_para": {"pre": "RN?", "name": "4D03WGJ0102T5E", "package": "RES-ARRAY-SMD_0603-8P-L3.2-W1.6-BL"}}},
+    "packageDetail": {"title": "RES-ARRAY-SMD_0603-8P-L3.2-W1.6-BL", "dataStr": {"head": {"c_para": {"3DModel": "R0603-8P_L3.2-W1.6-H0.6"}}, "shape": ["SVGNODE~{\"attrs\": {\"uuid\": \"551b3dd0a237409fa823f51b33d3f6d1\", \"title\": \"R0603-8P_L3.2-W1.6-H0.6\", \"c_etype\": \"outline3D\"}}"]}},
+    "szlcsc": {"id": 20907},
+    "lcsc": {"id": 20907}
+  }
+}

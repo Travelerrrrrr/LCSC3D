@@ -1,0 +1,9 @@
+{"success": true, "code": 0,
+  "result": {
+    "title": "RP2040",
+    "dataStr": {"head": {"c_para": {"pre": "U?", "name": "RP2040", "package": "LQFN-56_L7.0-W7.0-P0.4-EP"}}},
+    "packageDetail": {"title": "LQFN-56_L7.0-W7.0-P0.4-EP", "dataStr": {"head": {"uuid_3d": "f6d2993935a84fdbb806981c138b32e5", "c_para": {"3DModel": "LQFN-56_L7.0-W7.0-P0.4-EP"}}, "shape": ["SVGNODE~{\"attrs\": {\"uuid\": \"76b360a9d4c54384a4e47d7e5af156df\", \"title\": \"LQFN-56_L7.0-W7.0-P0.4-EP\", \"c_etype\": \"outline3D\"}}"]}},
+    "szlcsc": {"id": 2392},
+    "lcsc": {"id": 2392}
+  }
+}

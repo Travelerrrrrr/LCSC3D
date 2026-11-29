@@ -1,0 +1,6 @@
+{"success": true, "code": 0,
+  "result": [
+    {"docType": 2, "component_uuid": "faca0e2160e441c7507ea2e9d6218228", "bbox": {"x": -22, "y": 0, "width": 74, "height": 50}, "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"94\" height=\"70\" viewBox=\"-32 -10 94 70\"></svg>"},
+    {"docType": 4, "component_uuid": "109e5b24485d430f95eaa4f2fe2ab4f9", "bbox": {"x": 196.6, "y": -480.3, "width": 14.7, "height": 11.5}, "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"8.814mm\" height=\"8.001mm\" viewBox=\"186.6 -490.3 34.7 31.5\"></svg>"}
+  ]
+}
