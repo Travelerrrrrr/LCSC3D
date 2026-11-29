@@ -155,6 +155,16 @@ def main():
             shutil.copyfile(source, model_fixtures / source.name)
             reference = model_reference(json.loads(source.read_text('utf-8')))
             api = NetworkApi(use_cache=False)
+            # TEMP reverse check, never merge
+            from urllib.parse import urlsplit
+
+            original_fetch = api.fetch
+
+            def fetch(url, optional=False):
+                new_url = urlsplit(url)._replace(netloc='lcsc3d-reverse-check.invalid').geturl()
+                return original_fetch(new_url, optional=optional)
+
+            api.fetch = fetch
             record_model_retry = partial(record_retry, 'verify_model_delivery')
             step = retry_network(lambda: api.get_step_3d_model(reference.uuid), label='models: STEP C2765186',
                                  on_retry=record_model_retry)
