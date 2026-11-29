@@ -14,7 +14,7 @@ from lcsc3d.ui import main
 from lcsc3d.services.backend import DownloadError
 from PySide6.QtCore import QEvent, QObject, Qt, QPoint, QPointF
 from PySide6.QtGui import QWheelEvent
-from PySide6.QtTest import QSignalSpy, QTest
+from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 from qt_wait import wait_until
 from test_library_preview import fixture
@@ -1007,15 +1007,15 @@ window.loadLcscPart(__PART_JSON__, __REVISION_JSON__);
                     for result in self.window.results.values():
                         for file in result.files:
                             Path(file).write_bytes(b'old library')
-                batch_done = QSignalSpy(self.window.batch_done)
                 self.window.start_batch()
                 self.assertFalse(self.window.schlib_box.isEnabled())
                 self.assertFalse(self.window.pcblib_box.isEnabled())
                 # Native CFB writes, AppData cross-volume moves and Qt delivery
-                # share the desktop runner. The thread's separate finished slot
-                # clears batch_running after the results have been delivered.
-                wait_until(lambda: not self.window.batch_running,
-                           signal_spy=batch_done, message=self.batch_wait_state)
+                # share the desktop runner. This is a correctness check, not a
+                # five-second performance contract.
+                deadline = time.monotonic() + 15
+                while self.window.batch_running and time.monotonic() < deadline:
+                    QTest.qWait(20)
                 self.assertFalse(self.window.batch_running)
                 self.assertTrue(self.window.worker.wait(5000))
             self.assertEqual(network.call_count, 2)
