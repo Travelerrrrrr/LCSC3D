@@ -1,0 +1,6 @@
+{"success": true, "code": 0,
+  "result": [
+    {"docType": 2, "component_uuid": "c2754a5dac404cb1b757213b56759c67", "bbox": {"x": 273, "y": 88, "width": 254, "height": 404}, "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"274\" height=\"424\" viewBox=\"263 78 274 424\"></svg>"},
+    {"docType": 4, "component_uuid": "39e1b05b30bd4c64a6c9a1b67d9eb207", "bbox": {"x": 3968, "y": 2997.8, "width": 31.4, "height": 30.3}, "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"13.056mm\" height=\"12.776mm\" viewBox=\"3958 2987.8 51.4 50.3\"></svg>"}
+  ]
+}
