@@ -1,4 +1,5 @@
 """Exercise the real Windows preview compositor without remote services."""
+import faulthandler
 import sys
 import json
 import tempfile
@@ -116,9 +117,13 @@ window.loadLcscPart(__PART_JSON__, __REVISION_JSON__);
 
     def batch_wait_state(self):
         worker = self.window.worker
+        try:
+            worker_running = worker.isRunning() if worker is not None else None
+        except RuntimeError:
+            worker_running = 'deleted'
         statuses = {part: result.status for part, result in self.window.results.items()}
         return (f'batch_running={self.window.batch_running}, '
-                f'worker.isRunning()={worker.isRunning() if worker is not None else None}, '
+                f'worker.isRunning()={worker_running!r}, '
                 f'results={statuses!r}, status={self.window.run_status.text()!r}')
 
     def test_legacy_wrl_only_settings_migrate_to_step(self):
@@ -1001,39 +1006,69 @@ window.loadLcscPart(__PART_JSON__, __REVISION_JSON__);
         self.assertTrue(self.window.pcblib_box.isChecked())
         self.window.path_input.setText(str(Path(self.directory.name) / 'AD 导出'))
         api = SimpleNamespace(get_cad_data_of_component=lambda part: cad[part], check_cancelled=lambda: None)
-        with patch('lcsc3d.ui.main.NetworkApi', return_value=api) as network:
-            for attempt in range(2):
-                if attempt:
-                    for result in self.window.results.values():
-                        for file in result.files:
-                            Path(file).write_bytes(b'old library')
-                self.window.start_batch()
-                self.assertFalse(self.window.schlib_box.isEnabled())
-                self.assertFalse(self.window.pcblib_box.isEnabled())
-                # Native CFB writes, AppData cross-volume moves and Qt delivery
-                # share the desktop runner. This is a correctness check, not a
-                # five-second performance contract.
-                deadline = time.monotonic() + 15
-                while self.window.batch_running and time.monotonic() < deadline:
-                    QTest.qWait(20)
-                self.assertFalse(self.window.batch_running)
-                self.assertTrue(self.window.worker.wait(5000))
-            self.assertEqual(network.call_count, 2)
-            self.assertTrue(all(call.kwargs['use_cache'] is False for call in network.call_args_list))
-        self.assertFalse(self.window.batch_running)
-        self.assertTrue(self.window.schlib_box.isEnabled())
-        for part, count in [('C2040', 57), ('C20197', 8)]:
-            result = self.window.results[part]
-            self.assertEqual(result.status, '成功', result.message)
-            self.assertEqual(len(result.files), 2)
-            self.assertEqual(Path(result.folder).name, cad[part]['title'] + '_' + part)
-            self.assertEqual({Path(file).name for file in result.files},
-                             {cad[part]['title'] + '.SchLib', cad[part]['title'] + '.PcbLib'})
-            for file in result.files:
-                if file.endswith('.SchLib'):
-                    self.assertEqual(len(schematic(Path(file).read_bytes())[2]), count)
-                else:
-                    self.assertEqual(len(pcb(Path(file).read_bytes())[1]), count)
+        fault_handler_enabled = faulthandler.is_enabled()
+        try:
+            if not fault_handler_enabled:
+                faulthandler.enable(all_threads=True)
+            faulthandler.dump_traceback_later(20, repeat=True, file=sys.stderr)
+            with patch('lcsc3d.ui.main.NetworkApi', return_value=api) as network:
+                for attempt in range(2):
+                    if attempt:
+                        for result in self.window.results.values():
+                            for file in result.files:
+                                Path(file).write_bytes(b'old library')
+                    attempt_started = time.monotonic()
+                    history = []
+
+                    def record_batch_state():
+                        statuses = {part: result.status for part, result in self.window.results.items()}
+                        state = (statuses, self.window.run_status.text())
+                        if not history or state != history[-1][1]:
+                            history.append((time.monotonic() - attempt_started, state))
+
+                    record_batch_state()
+                    self.window.start_batch()
+                    self.assertFalse(self.window.schlib_box.isEnabled())
+                    self.assertFalse(self.window.pcblib_box.isEnabled())
+                    # Native CFB writes, AppData cross-volume moves and Qt delivery
+                    # share the desktop runner. This is a correctness check, not a
+                    # five-second performance contract.
+                    deadline = time.monotonic() + 15
+                    record_batch_state()
+                    while self.window.batch_running and time.monotonic() < deadline:
+                        QTest.qWait(20)
+                        record_batch_state()
+                    if self.window.batch_running:
+                        reason = 'batch still running after 15s'
+                    elif not self.window.worker.wait(5000):
+                        reason = 'worker did not stop after 5s'
+                    else:
+                        continue
+                    state = self.batch_wait_state()
+                    changes = '\n'.join(f'  +{elapsed:.3f}s results={statuses!r}, status={status!r}'
+                                        for elapsed, (statuses, status) in history)
+                    faulthandler.dump_traceback(file=sys.stderr, all_threads=True)
+                    self.fail(f'Batch attempt {attempt + 1}: {reason}, {state}\nHistory:\n{changes}')
+                self.assertEqual(network.call_count, 2)
+                self.assertTrue(all(call.kwargs['use_cache'] is False for call in network.call_args_list))
+            self.assertFalse(self.window.batch_running)
+            self.assertTrue(self.window.schlib_box.isEnabled())
+            for part, count in [('C2040', 57), ('C20197', 8)]:
+                result = self.window.results[part]
+                self.assertEqual(result.status, '成功', result.message)
+                self.assertEqual(len(result.files), 2)
+                self.assertEqual(Path(result.folder).name, cad[part]['title'] + '_' + part)
+                self.assertEqual({Path(file).name for file in result.files},
+                                 {cad[part]['title'] + '.SchLib', cad[part]['title'] + '.PcbLib'})
+                for file in result.files:
+                    if file.endswith('.SchLib'):
+                        self.assertEqual(len(schematic(Path(file).read_bytes())[2]), count)
+                    else:
+                        self.assertEqual(len(pcb(Path(file).read_bytes())[1]), count)
+        finally:
+            faulthandler.cancel_dump_traceback_later()
+            if not fault_handler_enabled:
+                faulthandler.disable()
 
     def test_out_of_order_results_update_progress_by_completion_count(self):
         self.window.update_result(1, main.Result('C20197', '成功', message='done'))
