@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lcsc3d.eda.eda_ir import Component, Extension, Pin, Pad, Via, Point, Symbol, SymbolUnit, Footprint, D, loads, dumps, require_domain
+from lcsc3d.eda.eda_ir import Component, Extension, Pin, Pad, Via, Point, Symbol, SymbolUnit, Footprint, D, loads, dumps, require_domain, validate
 from lcsc3d.eda.easyeda_import import parse_component
 from lcsc3d.core.errors import DownloadError, Cancelled
 from lcsc3d.eda.kicad import build_library, FORMATS
@@ -69,6 +69,28 @@ class IRTests(unittest.TestCase):
         self.assertEqual(current.schema_version,'1.1')
         self.assertIsInstance(current.footprint.items[1],Via)
         self.assertEqual(loads(dumps(current)),current)
+
+    def test_historical_1_4_model_has_unknown_reference_extent(self):
+        payload = (FIXTURES/'ir_v1_4_model.json').read_text('utf-8')
+        self.assertNotIn('reference_extent', json.loads(payload)['model_assets'][0])
+        component = loads(payload)
+        self.assertEqual(component.schema_version, '1.4')
+        self.assertTrue(component.models[0].transform)
+        self.assertEqual(component.model_assets[0].reference_extent, ())
+        self.assertEqual(loads(dumps(component)), component)
+
+    def test_reference_extent_validates_and_round_trips_as_optional_metadata(self):
+        component = loads((FIXTURES/'ir_v1_4_model.json').read_text('utf-8'))
+        extent = tuple(map(D, ('-1000000000', '-2', '-0.5', '1000000000', '2', '-0.5')))
+        asset = replace(component.model_assets[0], reference_extent=extent)
+        component = replace(component, schema_version='1.5', model_assets=(asset,))
+        self.assertEqual(loads(dumps(component)), component)
+        self.assertEqual(loads(dumps(component)).model_assets[0].reference_extent, extent)
+        for invalid in (replace(asset, reference_extent=extent[:-1]),
+                        replace(asset, reference_extent=extent[:3] + (D('-1000000001'),) + extent[4:]),
+                        replace(asset, reference_sha256='')):
+            with self.subTest(asset=invalid), self.assertRaisesRegex(DownloadError, 'IR 模型资源元数据无效'):
+                validate(replace(component, model_assets=(invalid,)))
 
     def test_real_thermal_vias_remain_distinct_and_keep_copper_drill_and_span(self):
         import struct

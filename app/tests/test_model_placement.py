@@ -2,6 +2,7 @@
 import base64
 from dataclasses import replace
 from decimal import Decimal as D
+import gzip
 import hashlib
 import io
 import json
@@ -14,6 +15,7 @@ import tempfile
 import threading
 import unittest
 from unittest.mock import patch, Mock
+from uuid import UUID
 import zlib
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -24,7 +26,7 @@ from lcsc3d.eda.easyeda_import import parse_component, model_outline_center
 from lcsc3d.eda.eda_ir import Model3D, ModelPlacement, ModelAsset, dumps, loads
 from lcsc3d.core.errors import DownloadError, Cancelled
 from lcsc3d.models.model_export import resolve_models
-from lcsc3d.models.model_geometry import rotation_zxy, euler_xyz, obj_origin, ModelOrigin
+from lcsc3d.models.model_geometry import rotation_zxy, euler_xyz, obj_origin, ModelOrigin, reference_local_extent
 from lcsc3d.eda.altium import export_pcblib, MergedLibrary
 from lcsc3d.eda.library_merge import LibraryIndex, append_library
 from lcsc3d.eda.kicad import build_library, footprint_definition
@@ -221,7 +223,63 @@ class ModelPlacementTests(unittest.TestCase):
             self.assertEqual(list(assets.values()),[self.step])
             self.assertEqual(c.models[0].translation,(D(0),D(0),D('-.008')))
             self.assertEqual(c.model_assets[0].bounds,())
+            self.assertEqual(c.model_assets[0].reference_extent, tuple(map(D, ('-1', '-2', '-0.5', '1', '2', '2.5'))))
             self.assertFalse((self.root/'profile/LCSC3D/cache/step-bounds-v1').exists())
+
+    def test_reference_extent_is_optional_for_source_anchors(self):
+        c = parse_component(source(), 'C20197')
+        digest = 'a'*64
+        for origin in (ModelOrigin((0, 0, 0), digest),
+                       Mock(spec=['position', 'sha256'], position=(0, 0, 0), sha256=digest),
+                       ModelOrigin((0, 0, 0), digest, (0, 0, 0, 1, 1)),
+                       ModelOrigin((0, 0, 0), digest, (0, 0, 0, 1, 1, float('nan'))),
+                       ModelOrigin((0, 0, 0), digest, (0, 0, 0, 1, 1, -1)),
+                       ModelOrigin((0, 0, 0), digest, (0, 0, 0, 1, 1, 'invalid')),
+                       ModelOrigin((0, 0, 0), '', (0, 0, 0, 1, 1, 1))):
+            with self.subTest(origin=origin):
+                resolved, assets = resolve_models(c, lambda _: backend.StepPayload(self.step),
+                                                  origin_fetch=lambda _: origin)
+                self.assertTrue(assets, resolved.diagnostics)
+                self.assertEqual(resolved.model_assets[0].reference_extent, ())
+                self.assertEqual(resolved.model_assets[0].bounds, ())
+
+    def test_model_extent_logging_and_placement_error_diagnostics(self):
+        from lcsc3d.core.app_logging import configure_logging
+        log_dir = self.root/'profile/LCSC3D/logs'
+        self.assertTrue(configure_logging(directory=log_dir))
+        self.resolved()
+        c = parse_component(source(), 'C20197')
+        resolve_models(c, lambda _: backend.StepPayload(self.step),
+                       origin_fetch=lambda _: ModelOrigin((0, 0, 0), 'a'*64))
+        resolve_models(c, lambda _: backend.StepPayload(b'invalid STEP'))
+        rows = [json.loads(line) for line in (log_dir/'LCSC3D.log').read_text('utf-8').splitlines()]
+        created = [r for r in rows if r['event'] == 'export.model_asset_created']
+        self.assertEqual([(r['level'], r['part'], r['reference_extent_known']) for r in created],
+                         [('DEBUG', 'C20197', True), ('DEBUG', 'C20197', False)])
+        error = next(r for r in rows if r['event'] == 'export.model_placement_failed')
+        self.assertEqual(error['error'], 'DownloadError')
+        self.assertTrue(error['error_id'])
+
+    def test_reference_extent_preserves_ad_streams_and_kicad_footprints(self):
+        from lcsc3d.eda.altium_ir import pcb
+        cases = json.loads(gzip.decompress((FIXTURES/'official_ad_cases.json.gz').read_bytes()))['cases']
+        data_by_part = {case['part']: case['data'] for case in cases}
+        check = lambda: None
+        for part, rz in (('C20197', 0), ('C2765186', 0), ('C165948', 180), ('C94598', 270)):
+            with self.subTest(part=part):
+                c = parse_component(data_by_part[part], part)
+                self.assertEqual(c.models[0].placement.angles[2], D(rz))
+                c, assets = resolve_models(c, lambda _: backend.StepPayload(self.step), check,
+                                           prepare_altium=True, origin_fetch=lambda _: obj_origin(OBJ))
+                self.assertTrue(c.model_assets, c.diagnostics)
+                self.assertTrue(all(a.reference_extent for a in c.model_assets))
+                stripped = replace(c, model_assets=tuple(replace(a, reference_extent=()) for a in c.model_assets))
+                # Match the random AD file-header ID while comparing all stream bytes.
+                with patch('lcsc3d.eda.altium_ir.uuid.uuid4', return_value=UUID(int=0)):
+                    self.assertEqual(pcb(c, check, model_assets=assets)[1], pcb(stripped, check, model_assets=assets)[1])
+                for mode in ('embedded', 'external'):
+                    self.assertEqual(footprint_definition(c, part, model_assets=assets, model_mode=mode),
+                                     footprint_definition(stripped, part, model_assets=assets, model_mode=mode))
 
     def test_typec_anchor_regressions_have_independent_expected_ad_offsets(self):
         from altium_inspect import pcb, Reader, parameters
@@ -248,6 +306,29 @@ class ModelPlacementTests(unittest.TestCase):
         result = obj_origin(raw)
         self.assertEqual(result.position,(2,5,-3))
         self.assertEqual(result.sha256,hashlib.sha256(raw.encode()).hexdigest())
+        self.assertEqual(result.extent, (-1, 2, -3, 5, 8, 9))
+
+    def test_reference_local_extent_maps_all_corners(self):
+        extent = (-1, 2, -3, 5, 8, 9)
+        affine = (0, 0, 0, 1)
+        identity = (1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0) + affine
+        for transform, expected in (
+            (identity, extent),
+            ((0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0) + affine, (-8, -1, -3, -2, 5, 9)),
+            ((1, 0, 0, 0, 0, 0, -1, 0, 0, 1, 0, 0) + affine, (-1, -9, 2, 5, 3, 8)),
+            ((1, 0, 0, 10, 0, 1, 0, -3, 0, 0, 1, 5) + affine, (9, -1, 2, 15, 5, 14)),
+            ((.6, -.8, 0, 0, .8, .6, 0, 0, 0, 0, 2, 0) + affine, (-7, .4, -6, 1.4, 8.8, 18)),
+        ):
+            with self.subTest(transform=transform):
+                actual = reference_local_extent(tuple(map(D, map(str, transform))), extent)
+                self.assertEqual(len(actual), 6)
+                for value, target in zip(actual, expected):
+                    self.assertAlmostEqual(value, target)
+        for matrix, bounds in (((), extent), (identity, ()), (None, extent), (identity[:-1], extent),
+                               (identity[:-1] + (0,), extent), (identity, extent[::-1]),
+                               (identity, extent[:-1] + (float('inf'),)), (identity, '123456')):
+            with self.subTest(transform=matrix, extent=bounds):
+                self.assertIsNone(reference_local_extent(matrix, bounds))
 
     def test_missing_invalid_anchor_skips_model_instead_of_silent_zero_origin(self):
         for raw in (None,'','f 1 2 3','v 0 0 0\n','v nan 0 0\nv 1 1 1',
@@ -272,6 +353,8 @@ class ModelPlacementTests(unittest.TestCase):
         with patch('lcsc3d.services.backend.PAYLOAD_CACHE',cache):
             first = api.get_model_origin('test-model')
             self.assertEqual(api.get_model_origin('test-model'),first)
+            self.assertTrue(first.extent)
+            self.assertEqual(api.get_model_origin('test-model').extent, ())
             api.get_raw_3d_model_obj.assert_called_once()
             self.assertLess(cache.size,256)
             api.use_cache = False
@@ -285,6 +368,8 @@ class ModelPlacementTests(unittest.TestCase):
         c = replace(c,schema_version='1.3')
         self.assertEqual(c.models[0].translation,(D(0),)*3)
         self.assertEqual(loads(dumps(c)),c)
+        self.assertEqual(c.model_assets[0].reference_extent, ())
+        self.assertEqual(c.model_assets[0].bounds, ())
 
     def test_corrupt_step_skips_only_model(self):
         c = parse_component(source(),'C20197')
