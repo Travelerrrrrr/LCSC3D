@@ -10,3 +10,12 @@
 *.pdf binary
 # Upstream license notices retain their original spacing.
 app/licenses/*.txt -whitespace
+
+# Cadence outputs and their golden files are compared and hashed byte for byte.
+# Keep them LF on every platform, whatever core.autocrlf says.
+*.il text eol=lf
+*.scr text eol=lf
+app/tests/fixtures/cadence_capture/** text eol=lf
+app/tests/fixtures/cadence_allegro/** text eol=lf
+# STEP fixtures are hashed, so they must never be converted.
+app/tests/fixtures/*.step -text
