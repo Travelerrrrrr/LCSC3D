@@ -17,7 +17,7 @@ from typing import get_args, get_origin, get_type_hints
 
 from lcsc3d.core.errors import DownloadError, EdaError
 
-SCHEMA_VERSION = '1.4'
+SCHEMA_VERSION = '1.5'
 CORE_FEATURES = frozenset({'local-mm-y-up', 'symbol-units', 'pad-copper-drill', 'through-vias',
                            'model-placement', 'model-direct-placement', 'model-source-anchor'})
 # Open vocabulary: readers preserve future/source-specific values verbatim.

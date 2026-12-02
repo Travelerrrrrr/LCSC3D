@@ -383,7 +383,7 @@ class ModelPlacementTests(unittest.TestCase):
     def test_direct_placement_requires_explicit_target_support(self):
         from lcsc3d.eda.eda_targets import ALTIUM
         c,_ = self.resolved()
-        self.assertEqual(c.schema_version,'1.4')
+        self.assertEqual(c.schema_version,'1.5')
         target = replace(ALTIUM,features=ALTIUM.features-{'model-direct-placement'})
         with self.assertRaisesRegex(DownloadError,'model-direct-placement'):
             target.require(c,'footprint')
