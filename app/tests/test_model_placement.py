@@ -352,14 +352,61 @@ class ModelPlacementTests(unittest.TestCase):
         api.get_raw_3d_model_obj = Mock(return_value=OBJ)
         with patch('lcsc3d.services.backend.PAYLOAD_CACHE',cache):
             first = api.get_model_origin('test-model')
-            self.assertEqual(api.get_model_origin('test-model'),first)
+            cached = api.get_model_origin('test-model')
+            self.assertEqual(cached,first)
             self.assertTrue(first.extent)
-            self.assertEqual(api.get_model_origin('test-model').extent, ())
+            self.assertEqual(cached.extent, first.extent)
             api.get_raw_3d_model_obj.assert_called_once()
+            summary = cache.get('model-origin-v2:test-model')
+            self.assertIsNotNone(summary)
+            self.assertEqual(json.loads(summary)['reference_extent'], list(first.extent))
             self.assertLess(cache.size,256)
             api.use_cache = False
             self.assertEqual(api.get_model_origin('test-model'),first)
             self.assertEqual(api.get_raw_3d_model_obj.call_count,2)
+
+    def test_anchor_cache_ignores_v1_summary_and_scans_obj(self):
+        cache = backend.PayloadCache()
+        key = 'model-origin-v1:test-model'
+        summary = json.dumps(dict(position=[1, 2, 3], sha256='0' * 64)).encode('utf-8')
+        cache.put(key, summary, 86400)
+        api = self.api()
+        api.use_cache = True
+        api.get_raw_3d_model_obj = Mock(return_value=OBJ)
+        with patch('lcsc3d.services.backend.PAYLOAD_CACHE', cache):
+            origin = api.get_model_origin('test-model')
+        api.get_raw_3d_model_obj.assert_called_once_with('test-model')
+        self.assertEqual(origin, obj_origin(OBJ))
+        self.assertEqual(origin.extent, (-1.0, -2.0, -0.5, 1.0, 2.0, 2.5))
+        self.assertEqual(cache.get(key), summary)
+
+    def test_anchor_cache_uses_v2_summary_with_unknown_or_malformed_extent(self):
+        cases = {
+            'missing': {},
+            'empty': {'reference_extent': []},
+            'not a list': {'reference_extent': '123456'},
+            'wrong length': {'reference_extent': [1, 2, 3]},
+            'reversed limits': {'reference_extent': [0, 0, 0, 1, -1, 1]},
+            'non-numeric': {'reference_extent': ['0', 0, 0, 1, 1, 1]},
+            'boolean': {'reference_extent': [False, 0, 0, 1, 1, 1]},
+            'non-finite': {'reference_extent': [0, 0, 0, float('inf'), 1, 1]},
+            'overflow': {'reference_extent': [0, 0, 0, 10**400, 1, 1]},
+        }
+        position, sha256 = (1.0, 2.0, 3.0), '0' * 64
+        cache = backend.PayloadCache()
+        api = self.api()
+        api.use_cache = True
+        api.get_raw_3d_model_obj = Mock(return_value=OBJ)
+        with patch('lcsc3d.services.backend.PAYLOAD_CACHE', cache):
+            for name, fields in cases.items():
+                with self.subTest(case=name):
+                    summary = dict(position=position, sha256=sha256, **fields)
+                    cache.put('model-origin-v2:test-model', json.dumps(summary).encode('utf-8'), 86400)
+                    origin = api.get_model_origin('test-model')
+                    self.assertEqual(origin.position, position)
+                    self.assertEqual(origin.sha256, sha256)
+                    self.assertEqual(origin.extent, ())
+        api.get_raw_3d_model_obj.assert_not_called()
 
     def test_legacy_direct_origin_ir_keeps_its_original_transform(self):
         c = parse_component(source(),'C20197')

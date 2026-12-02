@@ -365,16 +365,25 @@ class NetworkApi:
 
     def _model_origin(self, uuid: str):
         """Reuse a tiny session-local anchor; never retain parsed mesh geometry."""
+        from math import isfinite
         from lcsc3d.models.model_geometry import ModelOrigin, obj_origin
         self.check_cancelled()
-        key = 'model-origin-v1:' + uuid
+        key = 'model-origin-v2:' + uuid
         cached = PAYLOAD_CACHE.get(key) if self.use_cache else None
         if cached is not None:
             item = json.loads(cached)
-            return ModelOrigin(tuple(item['position']), item['sha256'])
+            extent = item.get('reference_extent')
+            try:
+                valid_extent = (isinstance(extent, list) and len(extent) == 6
+                                and all(type(value) in (int, float) and isfinite(value) for value in extent)
+                                and all(low <= high for low, high in zip(extent[:3], extent[3:])))
+            except OverflowError:
+                valid_extent = False
+            return ModelOrigin(tuple(item['position']), item['sha256'], tuple(extent) if valid_extent else ())
         origin = obj_origin(self.get_raw_3d_model_obj(uuid), self.check_cancelled)
         if self.use_cache:
-            PAYLOAD_CACHE.put(key, json.dumps(dict(position=origin.position, sha256=origin.sha256)).encode('utf-8'), 86400)
+            summary = dict(position=origin.position, sha256=origin.sha256, reference_extent=list(origin.extent))
+            PAYLOAD_CACHE.put(key, json.dumps(summary).encode('utf-8'), 86400)
         return origin
 
     def get_step_3d_model(self, uuid: str) -> bytes | None:
