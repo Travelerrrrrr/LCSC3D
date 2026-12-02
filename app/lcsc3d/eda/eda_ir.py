@@ -17,7 +17,7 @@ from typing import get_args, get_origin, get_type_hints
 
 from lcsc3d.core.errors import DownloadError, EdaError
 
-SCHEMA_VERSION = '1.4'
+SCHEMA_VERSION = '1.5'
 CORE_FEATURES = frozenset({'local-mm-y-up', 'symbol-units', 'pad-copper-drill', 'through-vias',
                            'model-placement', 'model-direct-placement', 'model-source-anchor'})
 # Open vocabulary: readers preserve future/source-specific values verbatim.
@@ -29,14 +29,14 @@ D = Decimal
 ZERO = D(0)
 
 
-def decimal(value):
+def decimal(value, *, bounded=True):
     try:
         result = D(str(value))
     except (InvalidOperation, ValueError, TypeError) as exc:
         raise DownloadError('EDA 坐标或尺寸无效') from exc
     # Preserve near-zero rotation terms, but bound fixed-point expansion of
     # corrupted exponents before converters format the value as text.
-    if not result.is_finite() or result.copy_abs() > 10_000_000 or result and result.adjusted() < -1000:
+    if not result.is_finite() or (bounded and (result.copy_abs() > 10_000_000 or result and result.adjusted() < -1000)):
         raise DownloadError('EDA 坐标或尺寸超出支持范围')
     return result if result else ZERO
 
@@ -200,6 +200,11 @@ class ModelAsset(Record):
     reference_sha256: str = ''  # OBJ used for the placement anchor; does not assert geometry equivalence.
     bounds: tuple[Decimal, ...] = ()  # Legacy mm bounds; empty means unknown, never zero-sized.
     source_sha256: str = ''  # Original STEP if an export-ready scaled copy is used.
+    # Companion OBJ vertex extrema (xmin, ymin, zmin, xmax, ymax, zmax) in
+    # resource mm, the input frame of Model3D.transform. Empty means unknown
+    # and is never zero-filled. Distinct from legacy bounds and STEP geometry.
+    # AD and KiCad exporters ignore this metadata.
+    reference_extent: tuple[Decimal, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -262,18 +267,20 @@ def _encode(value):
     return value
 
 
-def _decode(value):
+def _decode(value, *, bounded=True):
     if isinstance(value, list):
-        return tuple(_decode(v) for v in value)
+        return tuple(_decode(v, bounded=bounded) for v in value)
     if not isinstance(value, dict):
         return value
     if '@decimal' in value:
-        return decimal(value['@decimal'])
+        return decimal(value['@decimal'], bounded=bounded)
     cls = RECORD_TYPES.get(value.get('@type'))
     if cls is None:
         raise DownloadError('IR 包含未知对象类型：' + str(value.get('@type', '')))
     known = {f.name for f in fields(cls)} - {'extra_json'}
-    values = {key: _decode(item) for key, item in value.items() if key in known}
+    # Raw OBJ metadata can exceed the coordinate range used by CAD writers.
+    values = {key: _decode(item, bounded=not (cls is ModelAsset and key == 'reference_extent'))
+              for key, item in value.items() if key in known}
     unknown = {key: item for key, item in value.items() if key not in known and key != '@type'}
     if unknown:
         if not issubclass(cls, Record):
@@ -287,7 +294,7 @@ def _hints(cls):
     return get_type_hints(cls)
 
 
-def _validate(value, expected, depth=0):
+def _validate(value, expected, depth=0, *, bounded=True):
     if depth > 60:
         raise DownloadError('IR 嵌套层级过深')
     origin, args = get_origin(expected), get_args(expected)
@@ -299,15 +306,16 @@ def _validate(value, expected, depth=0):
         if not isinstance(value, tuple) or len(value) > 200000:
             raise DownloadError('IR 集合无效或过大')
         for item in value:
-            _validate(item, args[0], depth + 1)
+            _validate(item, args[0], depth + 1, bounded=bounded)
         return
     if type(value) is not expected:
         raise DownloadError('IR 字段类型不匹配：' + str(expected))
     if isinstance(value, D):
-        decimal(value)
+        decimal(value, bounded=bounded)
     elif type(value) in RECORD_TYPES.values():
         for key, hint in _hints(type(value)).items():
-            _validate(getattr(value, key), hint, depth + 1)
+            _validate(getattr(value, key), hint, depth + 1,
+                      bounded=not (type(value) is ModelAsset and key == 'reference_extent'))
         if isinstance(value, Record):
             if not isinstance(json.loads(value.extra_json), dict):
                 raise DownloadError('IR 可选扩展字段必须为对象')
@@ -330,6 +338,9 @@ def validate(component):
                 any(c not in '0123456789abcdef' for c in asset.sha256) or
                 (asset.bounds and (len(asset.bounds) != 6 or any(asset.bounds[i+3] <= asset.bounds[i] for i in range(3))))
                 or (not asset.bounds and 'model-direct-placement' not in component.required_features)):
+            raise DownloadError('IR 模型资源元数据无效')
+        extent = asset.reference_extent
+        if extent and (len(extent) != 6 or not asset.reference_sha256 or any(extent[i+3] < extent[i] for i in range(3))):
             raise DownloadError('IR 模型资源元数据无效')
         if asset.sha256 in assets:
             raise DownloadError('IR 模型资源重复')

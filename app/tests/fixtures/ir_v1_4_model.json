@@ -1,0 +1,96 @@
+{
+  "@type": "Component",
+  "source_id": "",
+  "extensions": [],
+  "part": "C1",
+  "title": "",
+  "description": "",
+  "source": "JLCEDA/EasyEDA Official Library",
+  "source_url": "",
+  "footprint_name": "",
+  "has_footprint": false,
+  "symbol": null,
+  "footprint": null,
+  "models": [
+    {
+      "@type": "Model3D",
+      "source_id": "",
+      "extensions": [],
+      "identifier": "synthetic",
+      "name": "box",
+      "translation": [
+        {"@decimal": "0.00"},
+        {"@decimal": "0.00"},
+        {"@decimal": "0.50"}
+      ],
+      "rotation": [
+        {"@decimal": "0"},
+        {"@decimal": "0"},
+        {"@decimal": "0"}
+      ],
+      "scale": [
+        {"@decimal": "1"},
+        {"@decimal": "1"},
+        {"@decimal": "1"}
+      ],
+      "placement": {
+        "@type": "ModelPlacement",
+        "source_id": "",
+        "extensions": [],
+        "position": [
+          {"@decimal": "0"},
+          {"@decimal": "0"},
+          {"@decimal": "0"}
+        ],
+        "angles": [
+          {"@decimal": "0"},
+          {"@decimal": "0"},
+          {"@decimal": "0"}
+        ],
+        "size": [],
+        "convention": "source-anchor-zxy"
+      },
+      "asset_id": "ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1",
+      "transform": [
+        {"@decimal": "1.0"},
+        {"@decimal": "0.0"},
+        {"@decimal": "0.0"},
+        {"@decimal": "0.00"},
+        {"@decimal": "0.0"},
+        {"@decimal": "1.0"},
+        {"@decimal": "-0.0"},
+        {"@decimal": "0.00"},
+        {"@decimal": "0.0"},
+        {"@decimal": "0.0"},
+        {"@decimal": "1.0"},
+        {"@decimal": "0.50"},
+        {"@decimal": "0"},
+        {"@decimal": "0"},
+        {"@decimal": "0"},
+        {"@decimal": "1"}
+      ]
+    }
+  ],
+  "model_assets": [
+    {
+      "@type": "ModelAsset",
+      "source_id": "",
+      "extensions": [],
+      "identifier": "synthetic",
+      "name": "box",
+      "format": "STEP",
+      "sha256": "ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1",
+      "reference_sha256": "2841cb030987c9bd8b272048536bb740f9ba8d275375551712ac45733cb93793",
+      "bounds": [],
+      "source_sha256": "ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1"
+    }
+  ],
+  "diagnostics": [],
+  "schema_version": "1.4",
+  "required_features": [
+    "local-mm-y-up",
+    "model-placement",
+    "model-direct-placement",
+    "model-source-anchor"
+  ]
+}

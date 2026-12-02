@@ -1,12 +1,13 @@
 """Place original-size STEP resources using source positions and rotations."""
 from dataclasses import replace
+from decimal import InvalidOperation
 import hashlib
 
 from lcsc3d.eda.eda_ir import D, ModelAsset, Diagnostic
 from lcsc3d.core.errors import DownloadError, Cancelled
 from lcsc3d.models.model3d import ModelReference
 from lcsc3d.models.model_geometry import rotation_zxy
-from lcsc3d.core.app_logging import record_error
+from lcsc3d.core.app_logging import log_event, record_error, safe_part
 
 
 def model_diagnostic(severity, code, message, model=None):
@@ -42,6 +43,7 @@ def resolve_models(component, step_fetch, check=lambda: None, *, prepare_altium=
             rotation = rotation_zxy(placement.angles)
             offset = placement.position
             reference_digest = ''
+            reference_extent = ()
             if placement.convention == 'source-anchor-zxy':
                 if origin_fetch is None:
                     raise DownloadError('缺少官方模型放置基准，已跳过关联')
@@ -58,6 +60,13 @@ def resolve_models(component, step_fetch, check=lambda: None, *, prepare_altium=
                 offset = tuple(placement.position[i] - sum(D(str(rotation[i][j]))*anchor[j]
                                for j in range(3)) for i in range(3))
                 reference_digest = origin.sha256
+                try:
+                    extent = tuple(D(str(v)) for v in getattr(origin, 'extent', ()))
+                except (InvalidOperation, TypeError, ValueError):
+                    extent = ()
+                if (reference_digest and len(extent) == 6 and all(v.is_finite() for v in extent)
+                        and all(extent[i+3] >= extent[i] for i in range(3))):
+                    reference_extent = extent
                 check()
             matrix = tuple(D(str(rotation[i][j] if j<3 else offset[i])) for i in range(3) for j in range(4)) + (D(0),D(0),D(0),D(1))
             if any(abs(v)>10_000_000 for v in matrix):
@@ -68,7 +77,9 @@ def resolve_models(component, step_fetch, check=lambda: None, *, prepare_altium=
                     raise DownloadError('模型放置超出 AD 坐标范围，已跳过关联')
             digest = hashlib.sha256(payload).hexdigest()
             assets[digest] = ModelAsset(getattr(step,'identifier','') or model.identifier,model.name,'STEP',digest,
-                                       reference_digest,(),digest)
+                                       reference_digest,(),digest, reference_extent=reference_extent)
+            log_event('DEBUG', 'export.model_asset_created', part=safe_part(component.part),
+                      reference_extent_known=bool(reference_extent))
             payloads[digest] = payload
             resolved = replace(model,translation=tuple(D(str(v)) for v in offset),rotation=placement.angles,
                                scale=(D(1),)*3,asset_id=digest,transform=matrix)
