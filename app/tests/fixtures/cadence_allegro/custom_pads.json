@@ -1,0 +1,277 @@
+{
+  "@type": "Component",
+  "source_id": "",
+  "extensions": [],
+  "part": "C0",
+  "title": "",
+  "description": "",
+  "source": "JLCEDA/EasyEDA Official Library",
+  "source_url": "",
+  "footprint_name": "custom_pads",
+  "has_footprint": true,
+  "symbol": null,
+  "footprint": {
+    "@type": "Footprint",
+    "source_id": "",
+    "extensions": [],
+    "name": "custom_pads",
+    "items": [
+      {
+        "@type": "Pad",
+        "source_id": "octagon",
+        "extensions": [],
+        "number": "1",
+        "shape": "octagon",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "4"
+          },
+          "y": {
+            "@decimal": "2"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "0"
+        },
+        "layer": "top_copper",
+        "drill": {
+          "@decimal": "0"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "-0.05"
+        },
+        "solder_margin": {
+          "@decimal": "0.1"
+        },
+        "mechanical_hole": false
+      },
+      {
+        "@type": "Pad",
+        "source_id": "ellipse",
+        "extensions": [],
+        "number": "2",
+        "shape": "ellipse",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "5"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "5"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "4"
+          },
+          "y": {
+            "@decimal": "2"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "0"
+        },
+        "layer": "top_copper",
+        "drill": {
+          "@decimal": "0"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "-2"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": false
+      },
+      {
+        "@type": "Pad",
+        "source_id": "offset",
+        "extensions": [],
+        "number": "3",
+        "shape": "rect",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "5"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0.2"
+          },
+          "y": {
+            "@decimal": "5"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "2"
+          },
+          "y": {
+            "@decimal": "1.3"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "30"
+        },
+        "layer": "all_copper",
+        "drill": {
+          "@decimal": "0.6"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "0"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": false
+      },
+      {
+        "@type": "Pad",
+        "source_id": "slot",
+        "extensions": [],
+        "number": "4",
+        "shape": "oval",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "5"
+          },
+          "y": {
+            "@decimal": "5"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "5"
+          },
+          "y": {
+            "@decimal": "5"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "2"
+          },
+          "y": {
+            "@decimal": "2.4"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "30"
+        },
+        "layer": "all_copper",
+        "drill": {
+          "@decimal": "0.8"
+        },
+        "slot_length": {
+          "@decimal": "1.6"
+        },
+        "drill_rotation": {
+          "@decimal": "120"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "0"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": false
+      }
+    ],
+    "licence": ""
+  },
+  "models": [],
+  "model_assets": [],
+  "diagnostics": [],
+  "schema_version": "1.5",
+  "required_features": [
+    "local-mm-y-up"
+  ]
+}

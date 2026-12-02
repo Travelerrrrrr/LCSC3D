@@ -1,0 +1,119 @@
+{
+  "beta": true,
+  "entries": [
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C456012",
+      "severity": "info",
+      "source_id": "gge286"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C456012",
+      "severity": "info",
+      "source_id": "gge289"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C456012",
+      "severity": "info",
+      "source_id": "gge290"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C456012",
+      "severity": "info",
+      "source_id": "gge291"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C456012",
+      "severity": "info",
+      "source_id": "gge292"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C456012",
+      "severity": "info",
+      "source_id": "gge293"
+    },
+    {
+      "assigned": "7_2",
+      "code": "allegro_duplicate_pad_renamed",
+      "domain": "allegro",
+      "message": "Allegro 重复焊盘编号 7 已重命名为 7_2",
+      "original": "7",
+      "part": "C456012",
+      "severity": "warning",
+      "source_id": "gge47"
+    },
+    {
+      "assigned": "7_3",
+      "code": "allegro_duplicate_pad_renamed",
+      "domain": "allegro",
+      "message": "Allegro 重复焊盘编号 7 已重命名为 7_3",
+      "original": "7",
+      "part": "C456012",
+      "severity": "warning",
+      "source_id": "gge50"
+    },
+    {
+      "assigned": "7_4",
+      "code": "allegro_duplicate_pad_renamed",
+      "domain": "allegro",
+      "message": "Allegro 重复焊盘编号 7 已重命名为 7_4",
+      "original": "7",
+      "part": "C456012",
+      "severity": "warning",
+      "source_id": "gge53"
+    },
+    {
+      "code": "package_height_unknown",
+      "domain": "allegro",
+      "message": "缺少有效模型参考外框，未设置封装高度",
+      "part": "C456012",
+      "reason": "no_reference_extent",
+      "severity": "warning",
+      "source_id": "g1_outline"
+    }
+  ],
+  "format_version": 1,
+  "min_allegro": "17.4",
+  "packages": [
+    {
+      "height": {
+        "reason": "no_reference_extent"
+      },
+      "package": "type-c-smd_type-c-6p_1_c920c7",
+      "padstacks": [
+        "s_r070x120_707b57",
+        "s_r080x120_1cc1b1",
+        "t_o110x190_e97be6"
+      ],
+      "part": "C456012",
+      "step": "step/ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1.step"
+    }
+  ],
+  "policies": {
+    "attach_step": true,
+    "duplicate_pad_numbers": "rename_suffix",
+    "place_bound_margin_mm": "0.25",
+    "step_pending_hardware_verification": true,
+    "step_rz_sign": 1
+  },
+  "runtime_sha256": "c19406ea465ad6174dc6ef29f9973ed0cc0340ac8b767110a472b247bf260d8b",
+  "runtime_version": "1",
+  "target": "allegro"
+}

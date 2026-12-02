@@ -1,0 +1,48 @@
+{
+  "beta": true,
+  "entries": [
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C8734",
+      "severity": "info",
+      "source_id": "gge285"
+    },
+    {
+      "code": "package_height_unknown",
+      "domain": "allegro",
+      "message": "缺少有效模型参考外框，未设置封装高度",
+      "part": "C8734",
+      "reason": "no_reference_extent",
+      "severity": "warning",
+      "source_id": "g1_outline"
+    }
+  ],
+  "format_version": 1,
+  "min_allegro": "17.4",
+  "packages": [
+    {
+      "height": {
+        "reason": "no_reference_extent"
+      },
+      "package": "lqfp-48_l7_0-w7_0-p0_50-_60e71d",
+      "padstacks": [
+        "s_o027x150_eeacb1",
+        "s_o150x027_d59540"
+      ],
+      "part": "C8734",
+      "step": "step/ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1.step"
+    }
+  ],
+  "policies": {
+    "attach_step": true,
+    "duplicate_pad_numbers": "rename_suffix",
+    "place_bound_margin_mm": "0.25",
+    "step_pending_hardware_verification": true,
+    "step_rz_sign": 1
+  },
+  "runtime_sha256": "c19406ea465ad6174dc6ef29f9973ed0cc0340ac8b767110a472b247bf260d8b",
+  "runtime_version": "1",
+  "target": "allegro"
+}
