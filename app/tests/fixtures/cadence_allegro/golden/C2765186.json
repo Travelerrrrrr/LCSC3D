@@ -1,0 +1,79 @@
+{
+  "beta": true,
+  "entries": [
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C2765186",
+      "severity": "info",
+      "source_id": "gge242"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C2765186",
+      "severity": "info",
+      "source_id": "gge245"
+    },
+    {
+      "assigned": "13_2",
+      "code": "allegro_duplicate_pad_renamed",
+      "domain": "allegro",
+      "message": "Allegro 重复焊盘编号 13 已重命名为 13_2",
+      "original": "13",
+      "part": "C2765186",
+      "severity": "warning",
+      "source_id": "gge142"
+    },
+    {
+      "assigned": "14_2",
+      "code": "allegro_duplicate_pad_renamed",
+      "domain": "allegro",
+      "message": "Allegro 重复焊盘编号 14 已重命名为 14_2",
+      "original": "14",
+      "part": "C2765186",
+      "severity": "warning",
+      "source_id": "gge141"
+    },
+    {
+      "code": "package_height_unknown",
+      "domain": "allegro",
+      "message": "缺少有效模型参考外框，未设置封装高度",
+      "part": "C2765186",
+      "reason": "no_reference_extent",
+      "severity": "warning",
+      "source_id": "g1_outline"
+    }
+  ],
+  "format_version": 1,
+  "min_allegro": "17.4",
+  "packages": [
+    {
+      "height": {
+        "reason": "no_reference_extent"
+      },
+      "package": "usb-c-smd_type-c-16pin-2md-073",
+      "padstacks": [
+        "m_c070_e6d267",
+        "s_r030x110_b051de",
+        "s_r055x110_4327f2",
+        "t_o110x190_81d63a",
+        "t_o120x160_79a67e"
+      ],
+      "part": "C2765186",
+      "step": "step/ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1.step"
+    }
+  ],
+  "policies": {
+    "attach_step": true,
+    "duplicate_pad_numbers": "rename_suffix",
+    "place_bound_margin_mm": "0.25",
+    "step_pending_hardware_verification": true,
+    "step_rz_sign": 1
+  },
+  "runtime_sha256": "c19406ea465ad6174dc6ef29f9973ed0cc0340ac8b767110a472b247bf260d8b",
+  "runtime_version": "1",
+  "target": "allegro"
+}

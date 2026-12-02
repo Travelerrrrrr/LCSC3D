@@ -1,0 +1,95 @@
+{
+  "beta": true,
+  "entries": [
+    {
+      "assigned": "1_2",
+      "code": "allegro_duplicate_pad_renamed",
+      "domain": "allegro",
+      "message": "Allegro 重复焊盘编号 1 已重命名为 1_2",
+      "original": "1",
+      "part": "C70373",
+      "severity": "warning",
+      "source_id": "gge353"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C70373",
+      "severity": "info",
+      "source_id": "gge211"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C70373",
+      "severity": "info",
+      "source_id": "gge224"
+    },
+    {
+      "code": "allegro_documentation_skipped",
+      "domain": "allegro",
+      "message": "Allegro 跳过文档图层",
+      "part": "C70373",
+      "severity": "info",
+      "source_id": "gge283"
+    },
+    {
+      "assigned": "1_3",
+      "code": "allegro_duplicate_pad_renamed",
+      "domain": "allegro",
+      "message": "Allegro 重复焊盘编号 1 已重命名为 1_3",
+      "original": "1",
+      "part": "C70373",
+      "severity": "warning",
+      "source_id": "gge90"
+    },
+    {
+      "assigned": "1_4",
+      "code": "allegro_duplicate_pad_renamed",
+      "domain": "allegro",
+      "message": "Allegro 重复焊盘编号 1 已重命名为 1_4",
+      "original": "1",
+      "part": "C70373",
+      "severity": "warning",
+      "source_id": "gge72"
+    },
+    {
+      "code": "package_height_unknown",
+      "domain": "allegro",
+      "message": "缺少有效模型参考外框，未设置封装高度",
+      "part": "C70373",
+      "reason": "no_reference_extent",
+      "severity": "warning",
+      "source_id": "g1_outline"
+    }
+  ],
+  "format_version": 1,
+  "min_allegro": "17.4",
+  "packages": [
+    {
+      "height": {
+        "reason": "no_reference_extent"
+      },
+      "package": "bat-smd_cr2032_c70373",
+      "padstacks": [
+        "s_c1000_85446b",
+        "s_r250x460_27dc03",
+        "t_c500_c15b50"
+      ],
+      "part": "C70373",
+      "step": "step/ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1.step"
+    }
+  ],
+  "policies": {
+    "attach_step": true,
+    "duplicate_pad_numbers": "rename_suffix",
+    "place_bound_margin_mm": "0.25",
+    "step_pending_hardware_verification": true,
+    "step_rz_sign": 1
+  },
+  "runtime_sha256": "c19406ea465ad6174dc6ef29f9973ed0cc0340ac8b767110a472b247bf260d8b",
+  "runtime_version": "1",
+  "target": "allegro"
+}

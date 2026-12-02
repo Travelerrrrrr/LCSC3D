@@ -1,0 +1,199 @@
+{
+  "@type": "Component",
+  "source_id": "",
+  "extensions": [],
+  "part": "C0",
+  "title": "",
+  "description": "",
+  "source": "JLCEDA/EasyEDA Official Library",
+  "source_url": "",
+  "footprint_name": "model_pose",
+  "has_footprint": true,
+  "symbol": null,
+  "footprint": {
+    "@type": "Footprint",
+    "source_id": "",
+    "extensions": [],
+    "name": "model_pose",
+    "items": [
+      {
+        "@type": "Pad",
+        "source_id": "",
+        "extensions": [],
+        "number": "1",
+        "shape": "rect",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "1"
+          },
+          "y": {
+            "@decimal": "1"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "0"
+        },
+        "layer": "top_copper",
+        "drill": {
+          "@decimal": "0"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "0"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": false
+      }
+    ],
+    "licence": ""
+  },
+  "models": [
+    {
+      "@type": "Model3D",
+      "source_id": "primary",
+      "extensions": [],
+      "identifier": "test-model",
+      "name": "offset-box",
+      "translation": [],
+      "rotation": [],
+      "scale": [
+        {
+          "@decimal": "2"
+        },
+        {
+          "@decimal": "1"
+        },
+        {
+          "@decimal": "1"
+        }
+      ],
+      "placement": null,
+      "asset_id": "ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1",
+      "transform": [
+        {
+          "@decimal": "1.3194792168823422"
+        },
+        {
+          "@decimal": "-0.4355957403991577"
+        },
+        {
+          "@decimal": "0.6123724356957945"
+        },
+        {
+          "@decimal": "2"
+        },
+        {
+          "@decimal": "1.50"
+        },
+        {
+          "@decimal": "0.43301270189221946"
+        },
+        {
+          "@decimal": "-0.49999999999999994"
+        },
+        {
+          "@decimal": "3"
+        },
+        {
+          "@decimal": "-0.09473434549075310"
+        },
+        {
+          "@decimal": "0.7891491309924313"
+        },
+        {
+          "@decimal": "0.6123724356957946"
+        },
+        {
+          "@decimal": "8"
+        },
+        {
+          "@decimal": "0"
+        },
+        {
+          "@decimal": "0"
+        },
+        {
+          "@decimal": "0"
+        },
+        {
+          "@decimal": "1"
+        }
+      ]
+    }
+  ],
+  "model_assets": [
+    {
+      "@type": "ModelAsset",
+      "source_id": "",
+      "extensions": [],
+      "identifier": "test-model",
+      "name": "offset-box",
+      "format": "STEP",
+      "sha256": "ac7124af3f0f96d66a7bb99cdff102d0d90d3d25bfc320208309005af36e5ad1",
+      "reference_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "bounds": [],
+      "source_sha256": "",
+      "reference_extent": [
+        {
+          "@decimal": "-1"
+        },
+        {
+          "@decimal": "-2"
+        },
+        {
+          "@decimal": "-0.5"
+        },
+        {
+          "@decimal": "1"
+        },
+        {
+          "@decimal": "2"
+        },
+        {
+          "@decimal": "2.5"
+        }
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "schema_version": "1.5",
+  "required_features": [
+    "local-mm-y-up",
+    "model-placement",
+    "model-direct-placement"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "beta": true,
+  "entries": [
+    {
+      "code": "package_height_unknown",
+      "domain": "allegro",
+      "message": "缺少有效模型参考外框，未设置封装高度",
+      "part": "C49118400",
+      "reason": "no_model",
+      "severity": "warning",
+      "source_id": ""
+    }
+  ],
+  "format_version": 1,
+  "min_allegro": "17.4",
+  "packages": [
+    {
+      "height": {
+        "reason": "no_model"
+      },
+      "package": "sma-th_sma-ke-p",
+      "padstacks": [
+        "s_r110x450_d9908e",
+        "s_r130x450_89290f",
+        "s_r130x450_c342d8"
+      ],
+      "part": "C49118400",
+      "step": null
+    }
+  ],
+  "policies": {
+    "attach_step": true,
+    "duplicate_pad_numbers": "rename_suffix",
+    "place_bound_margin_mm": "0.25",
+    "step_pending_hardware_verification": true,
+    "step_rz_sign": 1
+  },
+  "runtime_sha256": "c19406ea465ad6174dc6ef29f9973ed0cc0340ac8b767110a472b247bf260d8b",
+  "runtime_version": "1",
+  "target": "allegro"
+}
