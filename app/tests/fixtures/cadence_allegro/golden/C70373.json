@@ -72,7 +72,7 @@
       "height": {
         "reason": "no_reference_extent"
       },
-      "package": "bat-smd_cr2032_c70373_91b0ee",
+      "package": "bat-smd_cr2032_c70373",
       "padstacks": [
         "s_c1000_85446b",
         "s_r250x460_27dc03",

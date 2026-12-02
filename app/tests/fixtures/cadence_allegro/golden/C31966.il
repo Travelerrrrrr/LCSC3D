@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C31966
-(lcsc3dBuildPackage '(lcsc3d_package 1 "soic-8_l5_0-w4_0-p1_27-l_5a1e2a"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "soic-8_l5_0-w4_0-p1_27-l_601880"
   (units "millimeters" 4)
   (extents -12.793325 -14.088906 12.700008 14.088906)
   (padstacks

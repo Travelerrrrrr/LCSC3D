@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C112537
-(lcsc3dBuildPackage '(lcsc3d_package 1 "sot-89_l4_5-w2_5-p1_50-l_816702"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "sot-89_l4_5-w2_5-p1_50-ls4_2-br"
   (units "millimeters" 4)
   (extents -13.532976 -12.530031 12.444535 12.500009)
   (padstacks

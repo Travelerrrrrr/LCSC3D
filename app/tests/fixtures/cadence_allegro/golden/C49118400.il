@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C49118400
-(lcsc3dBuildPackage '(lcsc3d_package 1 "sma-th_sma-ke-p_a467ba"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "sma-th_sma-ke-p"
   (units "millimeters" 4)
   (extents -13.500807 -21.983009 13.500781 12.550796)
   (padstacks

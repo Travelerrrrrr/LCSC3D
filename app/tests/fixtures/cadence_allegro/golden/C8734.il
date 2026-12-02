@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C8734
-(lcsc3dBuildPackage '(lcsc3d_package 1 "lqfp-48_l7_0-w7_0-p0_50-_60e71d"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "lqfp-48_l7_0-w7_0-p0_50-_dd3ea8"
   (units "millimeters" 4)
   (extents -15.29994 -15.29994 15.29994 15.29994)
   (padstacks

@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C5209
-(lcsc3dBuildPackage '(lcsc3d_package 1 "dip-8_l10_1-w6_3-p2_54-l_37d242"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "dip-8_l10_1-w6_3-p2_54-l_7d6df8"
   (units "millimeters" 4)
   (extents -15.33 -14.860799 15.300003 14.860799)
   (padstacks

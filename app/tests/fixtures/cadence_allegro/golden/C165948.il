@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C165948
-(lcsc3dBuildPackage '(lcsc3d_package 1 "usb-c_smd-type-c-31-m-12_763ca0"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "usb-c_smd-type-c-31-m-12_1"
   (units "millimeters" 4)
   (extents -15.225759 -15.343894 15.225759 13.425178)
   (padstacks

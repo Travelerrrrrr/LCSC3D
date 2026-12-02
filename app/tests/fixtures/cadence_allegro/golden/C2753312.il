@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C2753312
-(lcsc3dBuildPackage '(lcsc3d_package 1 "relay-th_ly2n-j_30846a"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "relay-th_ly2n-j"
   (units "millimeters" 4)
   (extents -20.9728 -24.518767 21.176 23.957542)
   (padstacks

@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C2865092
-(lcsc3dBuildPackage '(lcsc3d_package 1 "x2son-4_l0_8-w0_8-p0_48-_310730"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "x2son-4_l0_8-w0_8-p0_48-_4d61a7"
   (units "millimeters" 4)
   (extents -10.900139 -10.679895 10.899885 10.650152)
   (padstacks

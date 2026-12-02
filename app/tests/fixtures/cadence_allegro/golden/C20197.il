@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C20197
-(lcsc3dBuildPackage '(lcsc3d_package 1 "res-array-smd_0603-8p-l3_81501b"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "res-array-smd_0603-8p-l3_a333e4"
   (units "millimeters" 4)
   (extents -11.879918 -11.500798 11.869948 11.500798)
   (padstacks

@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C5879483
-(lcsc3dBuildPackage '(lcsc3d_package 1 "r0603_d3a471"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "r0603"
   (units "millimeters" 4)
   (extents -11.457402 -10.732804 11.457402 10.732804)
   (padstacks

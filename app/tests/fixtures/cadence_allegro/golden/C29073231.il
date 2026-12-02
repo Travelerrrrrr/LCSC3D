@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C29073231
-(lcsc3dBuildPackage '(lcsc3d_package 1 "qfn-19_l5_0-w3_0_cd4583g_9fd5b4"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "qfn-19_l5_0-w3_0_cd4583gqve"
   (units "millimeters" 4)
   (extents -13.100808 -12.539975 13.099995 12.10081)
   (padstacks

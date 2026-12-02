@@ -21,6 +21,7 @@ from cadence_replay import Interpreter, ReplayError, read, replay
 from lcsc3d.core.app_logging import close_logging, get_log_directory
 from lcsc3d.core.errors import Cancelled, DownloadError
 from lcsc3d.eda import cadence_allegro as allegro
+from lcsc3d.eda.cadence_common import allegro_footprint_name
 from lcsc3d.eda.eda_geometry import path_points
 from lcsc3d.eda.eda_ir import D, Graphic, Pad, Point, Via, dumps, loads
 from lcsc3d.eda.easyeda_import import parse_component
@@ -71,12 +72,12 @@ def hand(name):
 
 
 def expected_pins(items):
-    original = {i.number for i in items if isinstance(i, Pad) and i.number}
+    original = {i.number for i in items if isinstance(i, Pad) and not i.mechanical_hole and i.number}
     used = set()
     for item in items:
         if not isinstance(item, (Pad, Via)):
             continue
-        if isinstance(item, Via) or item.mechanical_hole or item.drill and not item.plated or not item.number:
+        if isinstance(item, Via) or item.mechanical_hole or not item.number:
             yield None, item
             continue
         number = item.number
@@ -374,14 +375,21 @@ class CadenceTests(unittest.TestCase):
 
         component = hand('custom_pads')
         pad = component.footprint.items[0]
-        footprint = replace(component.footprint, items=(pad, pad, replace(pad, number='1_2'),
-                                                        replace(pad, number='')))
+        npth = replace(component.footprint.items[-1], number='1', plated=False)
+        hole_center = Point(D(10), D(5))
+        hole = replace(npth, number='1_3', mechanical_hole=True, center=hole_center, copper_center=hole_center)
+        via = Via(center=Point(D(20), D(20)), diameter=D('1'), drill=D('.5'))
+        footprint = replace(component.footprint, items=(pad, via, npth, replace(pad, number='1_2'),
+                                                        hole, replace(pad, number='')))
         self.assertEqual(allegro.allegro_pin_numbers(footprint),
-                         (('1', '1'), ('1', '1_3'), ('1_2', '1_2'), ('', '')))
+                         (('1', '1'), ('1', '1_3'), ('1_2', '1_2'), ('1_3', ''), ('', '')))
         with self.assertLogs(allegro.__name__, 'WARNING'):
             package = allegro.build_package(replace(component, footprint=footprint))
         result = replay(allegro.runtime_source(), package.data_il)
-        self.assertEqual([pin[0] for pin in result.pins], ['1', '1_3', '1_2', None])
+        numbers = ['1', None, '1_3', '1_2', None, None]
+        self.assertEqual([number for number, _ in expected_pins(footprint.items)], numbers)
+        self.assertEqual([pin[0] for pin in result.pins], numbers)
+        self.assertEqual(result.padstacks[result.pins[2][1]]['drill']['plating'], 'NON_PLATED')
 
     def test_custom_pads_and_offsets(self):
         component = hand('custom_pads')
@@ -518,16 +526,34 @@ class CadenceTests(unittest.TestCase):
         self.assertFalse(runner.result.saved)
         self.assertTrue(runner.result.log_lines[-1].startswith('LCSC3D_ERR pin_failed '))
 
-    def test_names_library_dedup_and_determinism(self):
+    def test_package_names_match_shared_rule(self):
+        component = hand('custom_pads')
         name = 'NFBGA-324_L15.0-W15.0-R18-C18-P0.80-BL'
-        normalized = allegro.package_name(name)
-        self.assertRegex(normalized, r'^[a-z0-9_-]{1,31}$')
-        self.assertEqual(allegro.package_name(name), normalized)
-        self.assertNotEqual(allegro.package_name(name.replace('.', '_')), normalized)
-        self.assertTrue(allegro.package_name(''))
-        self.assertEqual(allegro.package_name('sot23'), 'sot23')
-        self.assertNotEqual(allegro.package_name('lcsc3d_runtime'), 'lcsc3d_runtime')
-        self.assertNotEqual(allegro.package_name('con'), 'con')
+        for source in (name, name.replace('.', '_'), '', '中文', 'sot23'):
+            with self.subTest(name=source):
+                named = replace(component, footprint=replace(component.footprint, name=source))
+                package = allegro.build_package(named)
+                expected = allegro_footprint_name(source, named.part)
+                self.assertEqual(package.name, expected)
+                self.assertEqual(package.report['packages'][0]['package'], expected)
+                self.assertRegex(package.name, r'^[a-z0-9_-]{1,31}$')
+
+    def test_reserved_package_names_fail_closed(self):
+        component = hand('custom_pads')
+        reserved = ('lcsc3d_runtime', 'con', 'prn', 'aux', 'nul',
+                    *(f'{prefix}{i}' for prefix in ('com', 'lpt') for i in range(1, 10)))
+        for name in reserved:
+            with self.subTest(name=name):
+                named = replace(component, footprint=replace(component.footprint, name=f'__{name.upper()}__'))
+                with self.assertRaisesRegex(DownloadError, f'{name}.*保留名称'):
+                    allegro.build_package(named)
+                with self.assertRaisesRegex(DownloadError, f'{name}.*保留名称'):
+                    allegro.build_library([component, named])
+        fallback = replace(component, part='CON', footprint=replace(component.footprint, name=''))
+        with self.assertRaisesRegex(DownloadError, 'con.*保留名称'):
+            allegro.build_package(fallback)
+
+    def test_library_dedup_and_determinism(self):
         c1, assets = official('C23922')
         c2, assets2 = official('C8734')
         assets = {**assets, **assets2}
@@ -552,11 +578,21 @@ class CadenceTests(unittest.TestCase):
         index, copper = next((i, item) for i, item in enumerate(c2.footprint.items) if isinstance(item, Pad))
         changed = replace(copper, copper_center=Point(D(42), D(0)))
         items = c2.footprint.items
-        c2 = replace(c2, footprint=replace(c2.footprint, items=items[:index] + (changed,) + items[index+1:]))
+        c2 = replace(c2, footprint=replace(c2.footprint, name=f'__{c2.footprint.name}__',
+                                            items=items[:index] + (changed,) + items[index+1:]))
+        self.assertNotEqual(c1.footprint.name, c2.footprint.name)
+        self.assertEqual(allegro_footprint_name(c2.footprint.name, c2.part), first.name)
         other = first.name[:29] + '_2'
         artifacts, report = allegro.build_library([c1, c2], model_assets=assets)
-        self.assertIn('allegro/' + other + '.il', artifacts)
-        self.assertEqual([p['package'] for p in report['packages']], [first.name, other])
+        self.assertEqual((artifacts, report), allegro.build_library([c2, c1], model_assets=assets))
+        self.assertEqual([(p['part'], p['package']) for p in report['packages']],
+                         [(c1.part, first.name), (c2.part, other)])
+        entry, = [e for e in report['entries'] if e['code'] == 'allegro_package_name_suffixed']
+        self.assertEqual((entry['part'], entry['original'], entry['package'], entry['severity']),
+                         (c2.part, first.name, other, 'warning'))
+        form, = read(artifacts[f'allegro/{other}.il'])
+        self.assertEqual(form[1][1][2], other)
+        self.assertIn(f'skill load("{other}.il")'.encode('ascii'), artifacts[f'allegro/{other}.scr'])
 
     def test_graphics_bounds_and_ascii(self):
         component = hand('custom_pads')

@@ -29,10 +29,10 @@ import json
 import logging
 import math
 from pathlib import Path
-import re
 
 from lcsc3d.core.app_logging import log_event, safe_part, traced
 from lcsc3d.core.errors import DownloadError
+from lcsc3d.eda.cadence_common import allegro_footprint_name, pad_pin_names
 from lcsc3d.eda.eda_geometry import polygon_anchor
 from lcsc3d.eda.eda_ir import Graphic, Pad, Point, Via, check_extensions, decimal, rotate, xy
 from lcsc3d.eda.eda_targets import TargetCapabilities
@@ -105,13 +105,12 @@ def runtime_source() -> bytes:
     return (Path(__file__).with_name('cadence_runtime') / RUNTIME_FILE).read_bytes()
 
 
-def package_name(footprint_name):
-    """Return a filesystem-safe package symbol name of at most 31 characters."""
-    safe = re.sub(r'[^a-z0-9_-]', '_', footprint_name.lower(), flags=re.ASCII) or 'package'
-    if safe != footprint_name or len(safe) > 31 or safe in _RESERVED_NAMES:
-        suffix = hashlib.sha256(footprint_name.encode('utf-8')).hexdigest()[:6]
-        safe = safe[:24] + '_' + suffix
-    return safe
+def package_name(footprint_name, fallback=''):
+    """Use the shared Capture footprint name unless it is reserved."""
+    name = allegro_footprint_name(footprint_name, fallback)
+    if name in _RESERVED_NAMES:
+        raise DownloadError(f'Allegro 封装名称 {name} 为保留名称，无法导出')
+    return name
 
 
 def _number(value):
@@ -161,41 +160,14 @@ def report_json(report) -> bytes:
     return (json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode('utf-8')
 
 
-def _electrical(pad):
-    return not pad.mechanical_hole and (not pad.drill or pad.plated)
-
-
 def allegro_pin_numbers(footprint, *, check=lambda: None):
-    """Return (source number, Allegro number) for every Pad in IR order.
-
-    An empty assignment represents an unnumbered pin. Reserve all explicit
-    source numbers before assigning any suffixes, including IDs seen later.
-    """
-    pads = []
-    reserved = set()
-    for item in footprint.items:
-        check()
-        if isinstance(item, Pad):
-            pads.append(item)
-            if item.number:
-                reserved.add(item.number)
-    assigned = set()
-    counters = {}
+    """Pair each Pad's source number with its shared Cadence pin name."""
+    check()
+    pads = (item for item in footprint.items if isinstance(item, Pad))
     result = []
-    for pad in pads:
+    for pad, name in zip(pads, pad_pin_names(footprint)):
         check()
-        number = pad.number if _electrical(pad) else ''
-        if number and number in assigned:
-            suffix = counters.get(number, 2)
-            while f'{number}_{suffix}' in reserved:
-                check()
-                suffix += 1
-            counters[number] = suffix + 1
-            number = f'{number}_{suffix}'
-        if number:
-            assigned.add(number)
-            reserved.add(number)
-        result.append((pad.number, number))
+        result.append((pad.number, name))
     return tuple(result)
 
 
@@ -602,6 +574,7 @@ def _put_padstack(stacks, name, definition):
 def _package_data(component, options, model_assets, check):
     check()
     footprint = ALLEGRO.require(component, 'footprint')
+    package = package_name(footprint.name, component.part)
     entries = []
 
     def append_entry(source_id, code, message, **details):
@@ -666,7 +639,7 @@ def _package_data(component, options, model_assets, check):
     place_bound = (*map(_number, bound), height.get('max_mm', 'nil'), height.get('min_mm', 'nil'))
     rows = (('units', ('"millimeters"', '4')), ('extents', tuple(map(_number, extents))), *geometry,
             ('place_bound', place_bound), ('step', step))
-    summary = dict(part=component.part, padstacks=sorted(stacks),
+    summary = dict(part=component.part, package=package, padstacks=sorted(stacks),
                    step=step_files[0][0] if step_files else None, height=height)
     return rows, step_files, summary, entries, stacks
 
@@ -696,10 +669,10 @@ def _render(name, part, rows, check):
 def build_package(component, *, options=AllegroOptions(), model_assets=None, check=lambda: None):
     """Build one package and its report, with optional STEP payloads keyed by SHA-256."""
     rows, step_files, summary, entries, _ = _package_data(component, options, model_assets, check)
-    name = package_name(component.footprint.name)
+    name = summary['package']
     data, script = _render(name, component.part, rows, check)
     report = _report(runtime_source(), options)
-    report['packages'].append(dict(summary, package=name))
+    report['packages'].append(summary)
     report['entries'].extend(entries)
     return AllegroPackage(name, data, script, step_files, report)
 
@@ -724,7 +697,7 @@ def build_library(components, *, options=AllegroOptions(), model_assets=None, ch
         for name, definition in stacks.items():
             check()
             _put_padstack(padstacks, name, definition)
-        base = package_name(component.footprint.name)
+        base = summary['package']
         geometry = tuple(tuple(values) for key, values in rows
                          if key in ('padstacks', 'pins', 'shapes', 'lines', 'texts'))
         pending.append((base, geometry, rows, files, summary, entries))
@@ -762,6 +735,12 @@ def build_library(components, *, options=AllegroOptions(), model_assets=None, ch
                 name = base[:31-len(tail)] + tail
             suffix += 1
         used.add(name)
+        if name != base:
+            code = 'allegro_package_name_suffixed'
+            report['entries'].append(_entry(
+                summary['part'], '', code, f'Allegro 封装名称 {base} 的几何不同，已加后缀改为 {name}',
+                original=base, package=name))
+            log_event('WARNING', 'export.cadence_allegro_warning', part=safe_part(summary['part']), code=code)
         summary = dict(summary, package=name)
         known[(base, geometry)] = (summary, rows[-2:])
         report['packages'].append(summary)

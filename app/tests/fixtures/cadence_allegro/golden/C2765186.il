@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C2765186
-(lcsc3dBuildPackage '(lcsc3d_package 1 "usb-c-smd_type-c-16pin-2_a7307a"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "usb-c-smd_type-c-16pin-2md-073"
   (units "millimeters" 4)
   (extents -15.224946 -15.250854 15.225098 13.225039)
   (padstacks

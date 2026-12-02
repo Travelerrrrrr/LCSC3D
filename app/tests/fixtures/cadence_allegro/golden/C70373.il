@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C70373
-(lcsc3dBuildPackage '(lcsc3d_package 1 "bat-smd_cr2032_c70373_91b0ee"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "bat-smd_cr2032_c70373"
   (units "millimeters" 4)
   (extents -23.999973 -20.195878 23.999973 20.164615)
   (padstacks

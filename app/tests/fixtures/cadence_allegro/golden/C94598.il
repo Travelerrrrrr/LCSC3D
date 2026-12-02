@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C94598
-(lcsc3dBuildPackage '(lcsc3d_package 1 "buz-smd_l5_0-w5_5-p4_60_da18a1"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "buz-smd_l5_0-w5_5-p4_60"
   (units "millimeters" 4)
   (extents -13.449969 -12.779967 13.449969 12.750021)
   (padstacks

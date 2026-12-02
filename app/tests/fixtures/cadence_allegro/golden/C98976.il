@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C98976
-(lcsc3dBuildPackage '(lcsc3d_package 1 "conn-th_my4n-gs_f60c7e"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "conn-th_my4n-gs"
   (units "millimeters" 4)
   (extents -21.000068 -25.283829 21.854866 23.246038)
   (padstacks

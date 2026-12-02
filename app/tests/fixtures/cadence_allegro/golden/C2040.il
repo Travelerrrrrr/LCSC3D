@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C2040
-(lcsc3dBuildPackage '(lcsc3d_package 1 "lqfn-56_l7_0-w7_0-p0_4-e_d2719c"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "lqfn-56_l7_0-w7_0-p0_4-ep"
   (units "millimeters" 4)
   (extents -14.149955 -14.150209 14.149955 14.149955)
   (padstacks

@@ -1,5 +1,5 @@
 ; LCSC3D Allegro format 1 runtime 1 part C456012
-(lcsc3dBuildPackage '(lcsc3d_package 1 "type-c-smd_type-c-6p_1_c920c7"
+(lcsc3dBuildPackage '(lcsc3d_package 1 "type-c-smd_type-c-6p_1"
   (units "millimeters" 4)
   (extents -15.170806 -14.904931 15.170755 13.025852)
   (padstacks
