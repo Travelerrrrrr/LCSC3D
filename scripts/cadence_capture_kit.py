@@ -229,9 +229,9 @@ def _build(outdir):
         manifest['cases'][name] = dict(xml=xml, sha256=sha256(payload).hexdigest(), library=library,
                                       ascii_safe=ascii_safe, packages=packages, report=report)
 
-    (outdir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', 'utf-8')
-    (outdir / 'capture_import.tcl').write_text(IMPORT_TCL.replace('__CASES__', ' '.join(cases)), 'utf-8')
-    (outdir / 'CHECKLIST.md').write_text(CHECKLIST, 'utf-8')
+    (outdir / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', 'utf-8', newline='\n')
+    (outdir / 'capture_import.tcl').write_text(IMPORT_TCL.replace('__CASES__', ' '.join(cases)), 'utf-8', newline='\n')
+    (outdir / 'CHECKLIST.md').write_text(CHECKLIST, 'utf-8', newline='\n')
     print(f'Built {len(cases)} Capture cases in {outdir}')
 
 

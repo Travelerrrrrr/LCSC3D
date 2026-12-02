@@ -165,6 +165,25 @@ class CaptureTests(unittest.TestCase):
                                       for v, mil in zip((pos.x, -pos.y), shift))
                     self.assertEqual(point(attrs, prefix), converted, (source.number, pin.number))
 
+    def test_payloads_are_lf_only_bytes(self):
+        # Windows runners compare these bytes with LF goldens, so no platform line ending may leak in.
+        licence = replace(self.edge.symbol, licence='first\r\nsecond\rthird\n')
+        lines = replace(self.edge, symbol=licence)
+        for components in ([*self.components.values(), self.edge], [lines]):
+            for ascii_safe in (True, False):
+                payload, errors, report = build_capture_library(components, 'LineEndings', ascii_safe=ascii_safe)
+                self.assertFalse(errors)
+                self.assertIsInstance(payload, bytes)
+                self.assertNotIn(b'\r', payload)
+                self.assertTrue(payload.startswith(b'<?xml version="1.0" encoding="UTF-8"?>\n<'))
+                self.assertTrue(payload.endswith(b'>\n'))
+                self.assertNotIn(b'\n\n', payload)
+                self.assertNotIn('\r', json.dumps(report, ensure_ascii=False))
+        props = ET.fromstring(build_capture_library([lines], 'LineEndings')[0]).findall(
+            ".//SymbolUserProp/Defn[@name='Library Licence']")
+        self.assertTrue(props)
+        self.assertEqual({prop.get('val') for prop in props}, {'first\r\nsecond\rthird\n'})
+
     def test_golden_libraries_and_report(self):
         for component in [*(self.components[p] for p in ('C23922', 'C5209', 'C2040', 'C98976', 'C2765186', 'C163691')),
                           self.edge]:

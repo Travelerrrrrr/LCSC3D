@@ -1,4 +1,5 @@
 """Offline tests for the Windows Capture verification kit."""
+import ast
 from contextlib import redirect_stdout
 import gzip
 from hashlib import sha256
@@ -36,6 +37,28 @@ class CaptureKitTests(unittest.TestCase):
                 raise AssertionError('kit.build leaked its temporary LOCALAPPDATA')
         cls.manifest = cls.output / 'manifest.json'
         cls.cases = json.loads(cls.manifest.read_text('utf-8'))['cases']
+
+    def test_kit_files_are_lf_only_and_text_writes_pin_newline(self):
+        for path in self.output.rglob('*'):
+            if path.is_file():
+                with self.subTest(file=path.relative_to(self.output).as_posix()):
+                    self.assertNotIn(b'\r', path.read_bytes())
+        # Text-mode writes on Windows would turn every LF into CRLF, so each one must pin newline.
+        tree = ast.parse((ROOT / 'scripts/cadence_capture_kit.py').read_text('utf-8'))
+        writes = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+                  and isinstance(node.func, ast.Attribute) and node.func.attr in ('write_text', 'open')]
+        self.assertTrue(any(node.func.attr == 'write_text' for node in writes))
+        for node in writes:
+            if node.func.attr == 'open':
+                mode = next((k.value.value for k in node.keywords if k.arg == 'mode'), None)
+                if mode is None and node.args and isinstance(node.args[0], ast.Constant):
+                    mode = node.args[0].value
+                if not mode or not set(mode) & set('wax+'):
+                    continue
+            with self.subTest(line=node.lineno):
+                newline = next((k.value for k in node.keywords if k.arg == 'newline'), None)
+                self.assertIsInstance(newline, ast.Constant, node.lineno)
+                self.assertEqual(newline.value, '\n')
 
     def test_build_writes_expected_cases_and_digests(self):
         names = {
