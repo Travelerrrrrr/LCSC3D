@@ -1,0 +1,175 @@
+[
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_stacked_pins",
+    "message": "同号焊盘对应的引脚已叠放",
+    "detail": {
+      "aliases": {
+        "5": [
+          "5_2",
+          "5_3"
+        ]
+      }
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "manufacturer",
+    "severity": "warning",
+    "code": "capture_property_ascii",
+    "message": "属性值已转换为 ASCII",
+    "detail": {
+      "name": "manufacturer",
+      "original": "TI(德州仪器)"
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "category",
+    "severity": "warning",
+    "code": "capture_property_skipped",
+    "message": "已跳过含非 ASCII 字符的属性名",
+    "detail": {
+      "name": "类别"
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_property_ascii",
+    "message": "属性值已转换为 ASCII",
+    "detail": {
+      "name": "Description",
+      "original": "测试 fixture"
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "body",
+    "severity": "info",
+    "code": "capture_stroke_width",
+    "message": "线宽按 Capture 细线绘制",
+    "detail": {}
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "body",
+    "severity": "info",
+    "code": "capture_rect_square_corners",
+    "message": "圆角矩形按直角绘制",
+    "detail": {}
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "comment",
+    "severity": "warning",
+    "code": "capture_text_rotation",
+    "message": "文字角度为非直角",
+    "detail": {
+      "degrees": 45.0
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "comment",
+    "severity": "info",
+    "code": "capture_text_approx",
+    "message": "文字位置和大小为估算值",
+    "detail": {}
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "unit-a",
+    "severity": "warning",
+    "code": "capture_pin_label_partial",
+    "message": "同一单元的引脚名称将统一显示",
+    "detail": {
+      "unit": 1
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "pin-2",
+    "severity": "warning",
+    "code": "capture_hidden_power_pin",
+    "message": "隐藏电源引脚按无源引脚导出",
+    "detail": {
+      "number": "2",
+      "electrical": "power"
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "pin-3",
+    "severity": "warning",
+    "code": "capture_power_out",
+    "message": "电源输出引脚按通用电源引脚导出",
+    "detail": {
+      "number": "3",
+      "electrical": "power_out"
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "pin-5",
+    "severity": "warning",
+    "code": "capture_pin_type_fallback",
+    "message": "不受支持的引脚电气类型按无源导出",
+    "detail": {
+      "number": "5",
+      "electrical": "free"
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "pin-6",
+    "severity": "warning",
+    "code": "capture_pin_type_fallback",
+    "message": "不受支持的引脚电气类型按无源导出",
+    "detail": {
+      "number": "6",
+      "electrical": "no_connect"
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_quantized",
+    "message": "尺寸或坐标已舍入至 10 mil 单位",
+    "detail": {
+      "max_error_mm": 0.1
+    }
+  }
+]

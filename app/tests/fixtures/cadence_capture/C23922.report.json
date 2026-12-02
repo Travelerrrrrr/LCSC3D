@@ -1,0 +1,51 @@
+[
+  {
+    "part": "C23922",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_property_ascii",
+    "message": "属性值已转换为 ASCII",
+    "detail": {
+      "name": "Manufacturer",
+      "original": "ST(意法半导体)"
+    }
+  },
+  {
+    "part": "C23922",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "info",
+    "code": "capture_grid_shift",
+    "message": "符号单元已平移至引脚网格",
+    "detail": {
+      "unit": 1,
+      "shift_mil": [
+        0,
+        -50
+      ]
+    }
+  },
+  {
+    "part": "C23922",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "rep2",
+    "severity": "info",
+    "code": "capture_rect_square_corners",
+    "message": "圆角矩形按直角绘制",
+    "detail": {}
+  },
+  {
+    "part": "C23922",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "rep2",
+    "severity": "info",
+    "code": "capture_rect_square_corners",
+    "message": "圆角矩形按直角绘制",
+    "detail": {}
+  }
+]

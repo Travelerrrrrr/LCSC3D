@@ -1,0 +1,27 @@
+[
+  {
+    "part": "C163691",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_property_ascii",
+    "message": "属性值已转换为 ASCII",
+    "detail": {
+      "name": "Manufacturer",
+      "original": "SXN(顺翔诺)"
+    }
+  },
+  {
+    "part": "C163691",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_quantized",
+    "message": "尺寸或坐标已舍入至 10 mil 单位",
+    "detail": {
+      "max_error_mm": 0.1266263400652763
+    }
+  }
+]

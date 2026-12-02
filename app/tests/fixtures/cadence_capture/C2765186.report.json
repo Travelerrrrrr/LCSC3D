@@ -1,0 +1,60 @@
+[
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_stacked_pins",
+    "message": "同号焊盘对应的引脚已叠放",
+    "detail": {
+      "aliases": {
+        "14": [
+          "14_2"
+        ],
+        "13": [
+          "13_2"
+        ]
+      }
+    }
+  },
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_property_ascii",
+    "message": "属性值已转换为 ASCII",
+    "detail": {
+      "name": "Manufacturer",
+      "original": "SHOU HAN(首韩)"
+    }
+  },
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "info",
+    "code": "capture_grid_shift",
+    "message": "符号单元已平移至引脚网格",
+    "detail": {
+      "unit": 1,
+      "shift_mil": [
+        -50,
+        -50
+      ]
+    }
+  },
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge394",
+    "severity": "info",
+    "code": "capture_rect_square_corners",
+    "message": "圆角矩形按直角绘制",
+    "detail": {}
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "part": "C5209",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_property_ascii",
+    "message": "属性值已转换为 ASCII",
+    "detail": {
+      "name": "Manufacturer",
+      "original": "TI(德州仪器)"
+    }
+  }
+]

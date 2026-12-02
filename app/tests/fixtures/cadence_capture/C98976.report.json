@@ -1,0 +1,79 @@
+[
+  {
+    "part": "C98976",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_property_ascii",
+    "message": "属性值已转换为 ASCII",
+    "detail": {
+      "name": "Manufacturer",
+      "original": "OMRON(欧姆龙)"
+    }
+  },
+  {
+    "part": "C98976",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_pin_lengthened",
+    "message": "引脚已向外延长至 100 mil 网格",
+    "detail": {
+      "unit": 1,
+      "pins": [
+        {
+          "number": "5",
+          "added_mil": 50
+        },
+        {
+          "number": "9",
+          "added_mil": 50
+        },
+        {
+          "number": "1",
+          "added_mil": 50
+        },
+        {
+          "number": "2",
+          "added_mil": 50
+        },
+        {
+          "number": "10",
+          "added_mil": 50
+        },
+        {
+          "number": "6",
+          "added_mil": 50
+        },
+        {
+          "number": "13",
+          "added_mil": 50
+        }
+      ]
+    }
+  },
+  {
+    "part": "C98976",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_pin_jog",
+    "message": "引脚已移至 100 mil 网格并加接折线",
+    "detail": {
+      "unit": 1,
+      "pins": [
+        {
+          "number": "13",
+          "offset_mil": -20
+        },
+        {
+          "number": "14",
+          "offset_mil": -20
+        }
+      ]
+    }
+  }
+]
