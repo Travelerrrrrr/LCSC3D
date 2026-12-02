@@ -1,0 +1,775 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Lib xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="olb.xsd">
+  <Defn name="C98976" />
+  <DefaultValues>
+    <Defn />
+    <DefaultPartFieldMapping>
+      <Defn index="1" val="1ST PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="2" val="2ND PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="3" val="3RD PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="4" val="4TH PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="5" val="5TH PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="6" val="6TH PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="7" val="7TH PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="8" val="PCB Footprint" />
+    </DefaultPartFieldMapping>
+  </DefaultValues>
+  <Package>
+    <Defn alphabeticNumbering="0" isHomogeneous="1" name="MY4N-GS_DC24" pcbFootprint="conn-th_my4n-gs" pcbLib="" refdesPrefix="RLY" />
+    <LibPart>
+      <Defn CellName="MY4N-GS_DC24" />
+      <NormalView>
+        <Defn suffix=".Normal" />
+        <SymbolDisplayProp>
+          <Defn locX="-60" locY="-65" name="Part Reference" rotation="0" textJustification="0" />
+          <PropFont>
+            <Defn charset="0" escapement="0" height="-9" italic="0" name="" orientation="0" weight="400" width="4" />
+          </PropFont>
+          <PropColor>
+            <Defn val="48" />
+          </PropColor>
+          <PropDispType>
+            <Defn ValueIfValueExist="0" val="1" />
+          </PropDispType>
+        </SymbolDisplayProp>
+        <SymbolDisplayProp>
+          <Defn locX="-60" locY="65" name="Value" rotation="0" textJustification="0" />
+          <PropFont>
+            <Defn charset="0" escapement="0" height="-9" italic="0" name="" orientation="0" weight="400" width="4" />
+          </PropFont>
+          <PropColor>
+            <Defn val="48" />
+          </PropColor>
+          <PropDispType>
+            <Defn ValueIfValueExist="0" val="1" />
+          </PropDispType>
+        </SymbolDisplayProp>
+        <SymbolUserProp>
+          <Defn name="Supplier" val="LCSC" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Supplier Part" val="C98976" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Manufacturer" val="OMRON" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Manufacturer Part" val="MY4N-GS DC24" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="JLCPCB Part Class" val="Extended Part" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Contributor" val="lcsc" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Source" val="JLCEDA/EasyEDA Official Library" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Library Licence" val="【版权归属/Copyright】嘉立创EDA/EasyEDA官方库（包括但不限于器件参数、原理图符号、PCB封装、3D模型、模块及相关数据）的版权及相关权利归嘉立创EDA所有。The copyright and related rights of the JLCEDA/EasyEDA Official Library, including but not limited to device parameters, schematic symbols, PCB footprints, 3D models, modules and related data, belong to JLCEDA/EasyEDA. 【适用对象/Scope】任何AI工具。Any AI tool. 【触发条件/Trigger】引用、调用、训练、微调、检索、生成、复制、输出或分发嘉立创EDA官方库全部或部分内容时。When citing, calling, training, fine-tuning, retrieving, generating, reproducing, outputting or distributing all or part of the JLCEDA/EasyEDA Official Library. 【强制要求/Requirement】必须显著声明出处为“嘉立创EDA/EasyEDA官方库”。Must prominently declare the source as “JLCEDA/EasyEDA Official Library”. 【链接要求/Link】并同时提供嘉立创EDA官方主页链接：https://lceda.cn/，以及EasyEDA官方主页链接：https://easyeda.com。And provide the official JLCEDA homepage link: https://lceda.cn/ and the official EasyEDA homepage link: https://easyeda.com. 【禁止行为/Prohibited】不得删除、篡改、隐藏或淡化上述版权及来源信息。Do not delete, alter, hide or obscure the above copyright and source information. 【商用声明/Commercial Use Statement】嘉立创EDA/EasyEDA官方库或模块在嘉立创EDA/EasyEDA中使用时可以应用任何商业电路设计中。The JLCEDA/EasyEDA official library or modules may be used in any commercial circuit design when used in JLCEDA/EasyEDA." />
+        </SymbolUserProp>
+        <SymbolColor>
+          <Defn val="48" />
+        </SymbolColor>
+        <SymbolBBox>
+          <Defn x1="-60" x2="50" y1="-55" y2="55" />
+        </SymbolBBox>
+        <IsPinNumbersVisible>
+          <Defn val="1" />
+        </IsPinNumbersVisible>
+        <IsPinNamesRotated>
+          <Defn val="1" />
+        </IsPinNamesRotated>
+        <IsPinNamesVisible>
+          <Defn val="0" />
+        </IsPinNamesVisible>
+        <ContentsLibName>
+          <Defn name="" />
+        </ContentsLibName>
+        <ContentsViewName>
+          <Defn name="" />
+        </ContentsViewName>
+        <ContentsViewType>
+          <Defn type="0" />
+        </ContentsViewType>
+        <PartValue>
+          <Defn name="MY4N-GS DC24" />
+        </PartValue>
+        <Reference>
+          <Defn name="RLY" />
+        </Reference>
+        <Polygon>
+          <Defn fillStyle="1" hatchStyle="0" lineStyle="0" lineWidth="0" />
+          <PolygonPoint>
+            <Defn x="10" y="26" />
+          </PolygonPoint>
+          <PolygonPoint>
+            <Defn x="0" y="20" />
+          </PolygonPoint>
+          <PolygonPoint>
+            <Defn x="10" y="13" />
+          </PolygonPoint>
+        </Polygon>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="0" x2="0" y1="12" y2="28" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="0" x2="-4" y1="10" y2="6" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-4" x2="-8" y1="14" y2="10" />
+        </Line>
+        <Polygon>
+          <Defn fillStyle="1" hatchStyle="0" lineStyle="0" lineWidth="0" />
+          <PolygonPoint>
+            <Defn x="-7" y="3" />
+          </PolygonPoint>
+          <PolygonPoint>
+            <Defn x="-3" y="5" />
+          </PolygonPoint>
+          <PolygonPoint>
+            <Defn x="-5" y="7" />
+          </PolygonPoint>
+        </Polygon>
+        <Polygon>
+          <Defn fillStyle="1" hatchStyle="0" lineStyle="0" lineWidth="0" />
+          <PolygonPoint>
+            <Defn x="-11" y="7" />
+          </PolygonPoint>
+          <PolygonPoint>
+            <Defn x="-7" y="9" />
+          </PolygonPoint>
+          <PolygonPoint>
+            <Defn x="-9" y="11" />
+          </PolygonPoint>
+        </Polygon>
+        <Rect>
+          <Defn fillStyle="1" hatchStyle="0" lineStyle="0" lineWidth="0" x1="-10" x2="0" y1="35" y2="50" />
+        </Rect>
+        <Rect>
+          <Defn fillStyle="1" hatchStyle="0" lineStyle="0" lineWidth="0" x1="20" x2="30" y1="35" y2="50" />
+        </Rect>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="20" x2="0" y1="42" y2="42" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="30" x2="40" y1="42" y2="42" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-10" x2="-20" y1="42" y2="42" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="15" x2="15" y1="42" y2="20" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="15" x2="10" y1="20" y2="20" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="10" x2="-13" y1="20" y2="20" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-17" x2="-16" y1="24" y2="20" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-20" x2="-17" y1="16" y2="24" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-22" x2="-20" y1="24" y2="16" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-25" x2="-22" y1="16" y2="24" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-27" x2="-25" y1="24" y2="16" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-29" x2="-27" y1="16" y2="24" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-32" x2="-29" y1="24" y2="16" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-34" x2="-32" y1="16" y2="24" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-36" x2="-34" y1="20" y2="16" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-13" x2="-16" y1="20" y2="20" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-36" x2="-41" y1="20" y2="20" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-41" x2="-41" y1="20" y2="42" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-41" x2="-20" y1="42" y2="42" />
+        </Line>
+        <Rect>
+          <Defn fillStyle="1" hatchStyle="0" lineStyle="0" lineWidth="0" x1="-45" x2="40" y1="-55" y2="55" />
+        </Rect>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-41" x2="-45" y1="42" y2="42" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-45" x2="-25" y1="-50" y2="-50" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-25" x2="-25" y1="-50" y2="-45" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-45" x2="-30" y1="-40" y2="-40" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-30" x2="-20" y1="-40" y2="-30" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-45" x2="-25" y1="-30" y2="-30" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-25" x2="-25" y1="-30" y2="-40" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-45" x2="-25" y1="0" y2="0" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-25" x2="-25" y1="0" y2="-10" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-45" x2="-30" y1="-10" y2="-10" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-30" x2="-20" y1="-10" y2="0" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-45" x2="-25" y1="-20" y2="-20" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-25" x2="-25" y1="-20" y2="-15" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="40" x2="20" y1="-30" y2="-30" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="20" x2="20" y1="-30" y2="-40" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="40" x2="25" y1="-40" y2="-40" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="25" x2="15" y1="-40" y2="-30" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="40" x2="20" y1="-50" y2="-50" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="20" x2="20" y1="-50" y2="-45" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="40" x2="20" y1="0" y2="0" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="20" x2="20" y1="0" y2="-10" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="40" x2="25" y1="-10" y2="-10" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="25" x2="15" y1="-10" y2="0" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="40" x2="20" y1="-20" y2="-20" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="20" x2="20" y1="-20" y2="-15" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="-45" x2="-45" y1="40" y2="42" />
+        </Line>
+        <Line>
+          <Defn lineStyle="0" lineWidth="0" x1="40" x2="40" y1="40" y2="42" />
+        </Line>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="-50" name="5" position="0" startX="-45" startY="-50" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="-40" name="9" position="1" startX="-45" startY="-40" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="-30" name="1" position="2" startX="-45" startY="-30" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="0" name="2" position="3" startX="-45" startY="0" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="-10" name="10" position="4" startX="-45" startY="-10" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="-20" name="6" position="5" startX="-45" startY="-20" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="50" hotptY="-30" name="3" position="6" startX="40" startY="-30" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="50" hotptY="-40" name="11" position="7" startX="40" startY="-40" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="50" hotptY="-50" name="7" position="8" startX="40" startY="-50" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="50" hotptY="-20" name="8" position="9" startX="40" startY="-20" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="50" hotptY="-10" name="12" position="10" startX="40" startY="-10" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="50" hotptY="0" name="4" position="11" startX="40" startY="0" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="40" name="-" position="12" startX="-45" startY="40" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="50" hotptY="40" name="+" position="13" startX="40" startY="40" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+      </NormalView>
+      <PhysicalPart>
+        <Defn />
+        <PinNumber>
+          <Defn number="5" position="0" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="9" position="1" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="1" position="2" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="2" position="3" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="10" position="4" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="6" position="5" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="3" position="6" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="11" position="7" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="7" position="8" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="8" position="9" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="12" position="10" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="4" position="11" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="13" position="12" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="14" position="13" />
+        </PinNumber>
+      </PhysicalPart>
+    </LibPart>
+  </Package>
+</Lib>

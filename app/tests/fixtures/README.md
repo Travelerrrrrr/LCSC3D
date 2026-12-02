@@ -33,3 +33,5 @@ AD 风格采用原生参考的字体与颜色，但按用户后续选择保留�
 来源：`https://easyeda.com/api/products/<C编号>/components`。模型和器件数据的版权及使用条件以官方库声明为准。
 
 - `datasheets_241.json`：2026-10-13 从未登录的立创商城公开商品页提取 C2861386、C507270、C34678、C74511、C69527 的商品编号、型号和资料分组，复现 `pdf_property/linkAddress` 手册未读取的问题。只保留公开资料字段；无 Cookie、账号、订单或页面追踪数据。认证资料与行业通知也保留在分组中，用于防止误把它们当作数据手册。
+
+- `cadence_capture_edge.json`：通过 IR 1.5 序列化器生成的手写双单元样本，覆盖电气类型、隐藏电源引脚、非直角文字、量化坐标、属性转换与同号焊盘。使用 `cadence_capture/` 中的 XML 和转换报告固定样本验证确定性；同目录另有三器件合并库。所有预期结果基于 Capture 17.2 Library XML 格式约定生成，尚需真实 Capture 导入验证。仅在明确更新预期输出时，在 `app/tests` 下设置 `LCSC3D_UPDATE_GOLDEN=1` 运行 `python -m unittest test_cadence_capture -v`，并审核差异。

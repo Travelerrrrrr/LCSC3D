@@ -1,0 +1,1804 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Lib xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="olb.xsd">
+  <Defn name="C23922" />
+  <DefaultValues>
+    <Defn />
+    <DefaultPartFieldMapping>
+      <Defn index="1" val="1ST PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="2" val="2ND PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="3" val="3RD PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="4" val="4TH PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="5" val="5TH PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="6" val="6TH PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="7" val="7TH PART FIELD" />
+    </DefaultPartFieldMapping>
+    <DefaultPartFieldMapping>
+      <Defn index="8" val="PCB Footprint" />
+    </DefaultPartFieldMapping>
+  </DefaultValues>
+  <Package>
+    <Defn alphabeticNumbering="1" isHomogeneous="0" name="STM32F030C8T6" pcbFootprint="lqfp-48_l7_0-w7_0-p0_50-_dd3ea8" pcbLib="" refdesPrefix="U" />
+    <LibPart>
+      <Defn CellName="STM32F030C8T6A" />
+      <NormalView>
+        <Defn suffix=".Normal" />
+        <SymbolDisplayProp>
+          <Defn locX="-90" locY="-150" name="Part Reference" rotation="0" textJustification="0" />
+          <PropFont>
+            <Defn charset="0" escapement="0" height="-9" italic="0" name="" orientation="0" weight="400" width="4" />
+          </PropFont>
+          <PropColor>
+            <Defn val="48" />
+          </PropColor>
+          <PropDispType>
+            <Defn ValueIfValueExist="0" val="1" />
+          </PropDispType>
+        </SymbolDisplayProp>
+        <SymbolDisplayProp>
+          <Defn locX="-90" locY="139" name="Value" rotation="0" textJustification="0" />
+          <PropFont>
+            <Defn charset="0" escapement="0" height="-9" italic="0" name="" orientation="0" weight="400" width="4" />
+          </PropFont>
+          <PropColor>
+            <Defn val="48" />
+          </PropColor>
+          <PropDispType>
+            <Defn ValueIfValueExist="0" val="1" />
+          </PropDispType>
+        </SymbolDisplayProp>
+        <SymbolUserProp>
+          <Defn name="tags" val="STM32" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="subpart_no" val="1" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Supplier Part" val="C23922" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Supplier" val="LCSC" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Manufacturer" val="ST" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Manufacturer Part" val="STM32F030C8T6" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="JLCPCB Part Class" val="Extended Part" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Description" val="ARM Cortex-M0 32-bit MCU, 64 KB Flash, 8 KB Internal RAM, 39 IOs, 48-pin LQFP, -40 to 85 degC, Tray" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Source" val="JLCEDA/EasyEDA Official Library" />
+        </SymbolUserProp>
+        <SymbolColor>
+          <Defn val="48" />
+        </SymbolColor>
+        <SymbolBBox>
+          <Defn x1="-90" x2="90" y1="-140" y2="129" />
+        </SymbolBBox>
+        <IsPinNumbersVisible>
+          <Defn val="1" />
+        </IsPinNumbersVisible>
+        <IsPinNamesRotated>
+          <Defn val="1" />
+        </IsPinNamesRotated>
+        <IsPinNamesVisible>
+          <Defn val="1" />
+        </IsPinNamesVisible>
+        <ContentsLibName>
+          <Defn name="" />
+        </ContentsLibName>
+        <ContentsViewName>
+          <Defn name="" />
+        </ContentsViewName>
+        <ContentsViewType>
+          <Defn type="0" />
+        </ContentsViewType>
+        <PartValue>
+          <Defn name="STM32F030C8T6" />
+        </PartValue>
+        <Reference>
+          <Defn name="U" />
+        </Reference>
+        <Rect>
+          <Defn fillStyle="1" hatchStyle="0" lineStyle="0" lineWidth="0" x1="-70" x2="70" y1="-140" y2="129" />
+        </Rect>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-130" name="PA0" position="0" startX="-70" startY="-130" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-120" name="PA1" position="1" startX="-70" startY="-120" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-110" name="PA2" position="2" startX="-70" startY="-110" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-100" name="PA3" position="3" startX="-70" startY="-100" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-90" name="PA4" position="4" startX="-70" startY="-90" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-80" name="PA5" position="5" startX="-70" startY="-80" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-70" name="PA6" position="6" startX="-70" startY="-70" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-60" name="PA7" position="7" startX="-70" startY="-60" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-40" name="PA8" position="8" startX="-70" startY="-40" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-30" name="PA9" position="9" startX="-70" startY="-30" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-20" name="PA10" position="10" startX="-70" startY="-20" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="-10" name="PA11" position="11" startX="-70" startY="-10" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="0" name="PA12" position="12" startX="-70" startY="0" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="10" name="PA13(SWDIO)" position="13" startX="-70" startY="10" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="20" name="PA14(SWCLK)" position="14" startX="-70" startY="20" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="30" name="PA15" position="15" startX="-70" startY="30" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-130" name="PB0" position="16" startX="70" startY="-130" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-120" name="PB1" position="17" startX="70" startY="-120" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-110" name="PB2" position="18" startX="70" startY="-110" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-100" name="PB3" position="19" startX="70" startY="-100" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-90" name="PB4" position="20" startX="70" startY="-90" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-80" name="PB5" position="21" startX="70" startY="-80" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-70" name="PB6" position="22" startX="70" startY="-70" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-60" name="PB7" position="23" startX="70" startY="-60" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-40" name="PB8" position="24" startX="70" startY="-40" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-30" name="PB9" position="25" startX="70" startY="-30" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-20" name="PB10" position="26" startX="70" startY="-20" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="-10" name="PB11" position="27" startX="70" startY="-10" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="0" name="PB12" position="28" startX="70" startY="0" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="10" name="PB13" position="29" startX="70" startY="10" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="20" name="PB14" position="30" startX="70" startY="20" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="30" name="PB15" position="31" startX="70" startY="30" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="50" name="PC13" position="32" startX="-70" startY="50" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="60" name="PC14-OSC32_IN(PC14)" position="33" startX="-70" startY="60" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="70" name="PC15-OSC32_OUT(PC15)" position="34" startX="-70" startY="70" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="100" name="BOOT0" position="35" startX="70" startY="100" type="4" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="90" hotptY="120" name="NRST" position="36" startX="70" startY="120" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="90" name="PF0-OSC_IN(PF0)" position="37" startX="-70" startY="90" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="100" name="PF1-OSC_OUT(PF1)" position="38" startX="-70" startY="100" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="110" name="PF6" position="39" startX="-70" startY="110" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-90" hotptY="120" name="PF7" position="40" startX="-70" startY="120" type="1" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+      </NormalView>
+      <PhysicalPart>
+        <Defn />
+        <PinNumber>
+          <Defn number="10" position="0" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="11" position="1" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="12" position="2" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="13" position="3" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="14" position="4" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="15" position="5" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="16" position="6" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="17" position="7" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="29" position="8" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="30" position="9" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="31" position="10" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="32" position="11" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="33" position="12" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="34" position="13" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="37" position="14" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="38" position="15" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="18" position="16" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="19" position="17" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="20" position="18" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="39" position="19" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="40" position="20" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="41" position="21" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="42" position="22" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="43" position="23" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="45" position="24" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="46" position="25" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="21" position="26" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="22" position="27" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="25" position="28" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="26" position="29" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="27" position="30" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="28" position="31" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="2" position="32" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="3" position="33" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="4" position="34" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="44" position="35" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="7" position="36" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="5" position="37" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="6" position="38" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="35" position="39" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="36" position="40" />
+        </PinNumber>
+      </PhysicalPart>
+    </LibPart>
+    <LibPart>
+      <Defn CellName="STM32F030C8T6B" />
+      <NormalView>
+        <Defn suffix=".Normal" />
+        <SymbolDisplayProp>
+          <Defn locX="-60" locY="-40" name="Part Reference" rotation="0" textJustification="0" />
+          <PropFont>
+            <Defn charset="0" escapement="0" height="-9" italic="0" name="" orientation="0" weight="400" width="4" />
+          </PropFont>
+          <PropColor>
+            <Defn val="48" />
+          </PropColor>
+          <PropDispType>
+            <Defn ValueIfValueExist="0" val="1" />
+          </PropDispType>
+        </SymbolDisplayProp>
+        <SymbolDisplayProp>
+          <Defn locX="-60" locY="40" name="Value" rotation="0" textJustification="0" />
+          <PropFont>
+            <Defn charset="0" escapement="0" height="-9" italic="0" name="" orientation="0" weight="400" width="4" />
+          </PropFont>
+          <PropColor>
+            <Defn val="48" />
+          </PropColor>
+          <PropDispType>
+            <Defn ValueIfValueExist="0" val="1" />
+          </PropDispType>
+        </SymbolDisplayProp>
+        <SymbolUserProp>
+          <Defn name="tags" val="STM32" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="subpart_no" val="1" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Supplier Part" val="C23922" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Supplier" val="LCSC" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Manufacturer" val="ST" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Manufacturer Part" val="STM32F030C8T6" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="JLCPCB Part Class" val="Extended Part" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Description" val="ARM Cortex-M0 32-bit MCU, 64 KB Flash, 8 KB Internal RAM, 39 IOs, 48-pin LQFP, -40 to 85 degC, Tray" />
+        </SymbolUserProp>
+        <SymbolUserProp>
+          <Defn name="Source" val="JLCEDA/EasyEDA Official Library" />
+        </SymbolUserProp>
+        <SymbolColor>
+          <Defn val="48" />
+        </SymbolColor>
+        <SymbolBBox>
+          <Defn x1="-60" x2="60" y1="-30" y2="30" />
+        </SymbolBBox>
+        <IsPinNumbersVisible>
+          <Defn val="1" />
+        </IsPinNumbersVisible>
+        <IsPinNamesRotated>
+          <Defn val="1" />
+        </IsPinNamesRotated>
+        <IsPinNamesVisible>
+          <Defn val="1" />
+        </IsPinNamesVisible>
+        <ContentsLibName>
+          <Defn name="" />
+        </ContentsLibName>
+        <ContentsViewName>
+          <Defn name="" />
+        </ContentsViewName>
+        <ContentsViewType>
+          <Defn type="0" />
+        </ContentsViewType>
+        <PartValue>
+          <Defn name="STM32F030C8T6" />
+        </PartValue>
+        <Reference>
+          <Defn name="U" />
+        </Reference>
+        <Rect>
+          <Defn fillStyle="1" hatchStyle="0" lineStyle="0" lineWidth="0" x1="-40" x2="40" y1="-30" y2="30" />
+        </Rect>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="-20" name="VDD" position="0" startX="-40" startY="-20" type="7" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="-10" name="VDD" position="1" startX="-40" startY="-10" type="7" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="0" name="VDD" position="2" startX="-40" startY="0" type="7" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="-60" hotptY="20" name="VDDA" position="3" startX="-40" startY="20" type="7" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="60" hotptY="-10" name="VSS" position="4" startX="40" startY="-10" type="7" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="60" hotptY="0" name="VSS" position="5" startX="40" startY="0" type="7" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+        <SymbolPinScalar>
+          <Defn hotptX="60" hotptY="20" name="VSSA" position="6" startX="40" startY="20" type="7" visible="1" />
+          <IsLong>
+            <Defn val="1" />
+          </IsLong>
+          <IsClock>
+            <Defn val="0" />
+          </IsClock>
+          <IsDot>
+            <Defn val="0" />
+          </IsDot>
+          <IsLeftPointing>
+            <Defn val="0" />
+          </IsLeftPointing>
+          <IsRightPointing>
+            <Defn val="0" />
+          </IsRightPointing>
+          <IsNetStyle>
+            <Defn val="0" />
+          </IsNetStyle>
+          <IsNoConnect>
+            <Defn val="0" />
+          </IsNoConnect>
+          <IsGlobal>
+            <Defn val="0" />
+          </IsGlobal>
+          <IsNumberVisible>
+            <Defn val="1" />
+          </IsNumberVisible>
+        </SymbolPinScalar>
+      </NormalView>
+      <PhysicalPart>
+        <Defn />
+        <PinNumber>
+          <Defn number="1" position="0" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="24" position="1" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="48" position="2" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="9" position="3" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="23" position="4" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="47" position="5" />
+        </PinNumber>
+        <PinNumber>
+          <Defn number="8" position="6" />
+        </PinNumber>
+      </PhysicalPart>
+    </LibPart>
+  </Package>
+</Lib>

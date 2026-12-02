@@ -1,0 +1,1782 @@
+{
+  "@type": "Component",
+  "source_id": "",
+  "extensions": [],
+  "part": "C90000001",
+  "title": "Capture Edge",
+  "description": "测试 fixture",
+  "source": "JLCEDA/EasyEDA Official Library",
+  "source_url": "",
+  "footprint_name": "",
+  "has_footprint": true,
+  "symbol": {
+    "@type": "Symbol",
+    "source_id": "",
+    "extensions": [],
+    "name": "Capture Edge",
+    "reference": "U?",
+    "units": [
+      {
+        "@type": "SymbolUnit",
+        "source_id": "unit-a",
+        "extensions": [],
+        "number": 1,
+        "items": [
+          {
+            "@type": "Pin",
+            "source_id": "pin-1",
+            "extensions": [],
+            "number": "1",
+            "name": "P1",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "0.00"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0.1"
+              },
+              "y": {
+                "@decimal": "0.00"
+              }
+            },
+            "electrical": "power",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-2",
+            "extensions": [],
+            "number": "2",
+            "name": "P2",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "2.54"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "2.54"
+              }
+            },
+            "electrical": "power",
+            "visible": false,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-3",
+            "extensions": [],
+            "number": "3",
+            "name": "P3",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "5.08"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "5.08"
+              }
+            },
+            "electrical": "power_out",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-4",
+            "extensions": [],
+            "number": "4",
+            "name": "P4",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "7.62"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "7.62"
+              }
+            },
+            "electrical": "power_in",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-5",
+            "extensions": [],
+            "number": "5",
+            "name": "P5",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "10.16"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "10.16"
+              }
+            },
+            "electrical": "free",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": true,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-6",
+            "extensions": [],
+            "number": "6",
+            "name": "P6",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "12.70"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "12.70"
+              }
+            },
+            "electrical": "no_connect",
+            "visible": true,
+            "name_visible": false,
+            "number_visible": true,
+            "inverted": false,
+            "clock": true,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-7",
+            "extensions": [],
+            "number": "7",
+            "name": "P7",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "15.24"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "15.24"
+              }
+            },
+            "electrical": "open_collector",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": false,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Graphic",
+            "source_id": "body",
+            "extensions": [],
+            "kind": "rect",
+            "points": [
+              {
+                "@type": "Point",
+                "source_id": "",
+                "extensions": [],
+                "x": {
+                  "@decimal": "0"
+                },
+                "y": {
+                  "@decimal": "0"
+                }
+              }
+            ],
+            "size": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "5.08"
+              },
+              "y": {
+                "@decimal": "15.24"
+              }
+            },
+            "radius": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0.254"
+              },
+              "y": {
+                "@decimal": "0.254"
+              }
+            },
+            "path": "",
+            "stroke": {
+              "@type": "Stroke",
+              "source_id": "",
+              "extensions": [],
+              "width": {
+                "@decimal": "0.508"
+              },
+              "color": "#000000",
+              "style": "dash"
+            },
+            "fill": "#000000",
+            "text": "",
+            "text_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "rotation": {
+              "@decimal": "0"
+            },
+            "justify": "start",
+            "layer": "",
+            "visible": true,
+            "mirrored": false,
+            "region_type": "solid",
+            "source_kind": ""
+          },
+          {
+            "@type": "Graphic",
+            "source_id": "triangle",
+            "extensions": [],
+            "kind": "polygon",
+            "points": [
+              {
+                "@type": "Point",
+                "source_id": "",
+                "extensions": [],
+                "x": {
+                  "@decimal": "0"
+                },
+                "y": {
+                  "@decimal": "0"
+                }
+              },
+              {
+                "@type": "Point",
+                "source_id": "",
+                "extensions": [],
+                "x": {
+                  "@decimal": "2.54"
+                },
+                "y": {
+                  "@decimal": "0"
+                }
+              },
+              {
+                "@type": "Point",
+                "source_id": "",
+                "extensions": [],
+                "x": {
+                  "@decimal": "2.54"
+                },
+                "y": {
+                  "@decimal": "2.54"
+                }
+              }
+            ],
+            "size": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "radius": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "path": "",
+            "stroke": {
+              "@type": "Stroke",
+              "source_id": "",
+              "extensions": [],
+              "width": {
+                "@decimal": "0.254"
+              },
+              "color": "#000000",
+              "style": "solid"
+            },
+            "fill": "#ff0000",
+            "text": "",
+            "text_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "rotation": {
+              "@decimal": "0"
+            },
+            "justify": "start",
+            "layer": "",
+            "visible": true,
+            "mirrored": false,
+            "region_type": "solid",
+            "source_kind": ""
+          },
+          {
+            "@type": "Graphic",
+            "source_id": "comment",
+            "extensions": [],
+            "kind": "text",
+            "points": [
+              {
+                "@type": "Point",
+                "source_id": "",
+                "extensions": [],
+                "x": {
+                  "@decimal": "2.54"
+                },
+                "y": {
+                  "@decimal": "7.62"
+                }
+              }
+            ],
+            "size": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "radius": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "path": "",
+            "stroke": {
+              "@type": "Stroke",
+              "source_id": "",
+              "extensions": [],
+              "width": {
+                "@decimal": "0.254"
+              },
+              "color": "#000000",
+              "style": "solid"
+            },
+            "fill": "none",
+            "text": "A&B 编码",
+            "text_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "1.016"
+              },
+              "color": "#000000",
+              "bold": true,
+              "italic": true
+            },
+            "rotation": {
+              "@decimal": "45"
+            },
+            "justify": "middle",
+            "layer": "",
+            "visible": true,
+            "mirrored": false,
+            "region_type": "solid",
+            "source_kind": ""
+          }
+        ]
+      },
+      {
+        "@type": "SymbolUnit",
+        "source_id": "unit-b",
+        "extensions": [],
+        "number": 2,
+        "items": [
+          {
+            "@type": "Pin",
+            "source_id": "pin-8",
+            "extensions": [],
+            "number": "8",
+            "name": "P8",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "0.00"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0.00"
+              }
+            },
+            "electrical": "open_emitter",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-9",
+            "extensions": [],
+            "number": "9",
+            "name": "P9",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "2.54"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "2.54"
+              }
+            },
+            "electrical": "tri_state",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-10",
+            "extensions": [],
+            "number": "10",
+            "name": "P10",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "5.08"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "5.08"
+              }
+            },
+            "electrical": "passive",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-11",
+            "extensions": [],
+            "number": "11",
+            "name": "P11",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "7.62"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "7.62"
+              }
+            },
+            "electrical": "input",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-12",
+            "extensions": [],
+            "number": "12",
+            "name": "P12",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "10.16"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "10.16"
+              }
+            },
+            "electrical": "output",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-13",
+            "extensions": [],
+            "number": "13",
+            "name": "P13",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "12.70"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "12.70"
+              }
+            },
+            "electrical": "bidirectional",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          },
+          {
+            "@type": "Pin",
+            "source_id": "pin-14",
+            "extensions": [],
+            "number": "14",
+            "name": "",
+            "connection": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "-5.08"
+              },
+              "y": {
+                "@decimal": "15.24"
+              }
+            },
+            "body": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "15.24"
+              }
+            },
+            "electrical": "unspecified",
+            "visible": true,
+            "name_visible": true,
+            "number_visible": true,
+            "inverted": false,
+            "clock": false,
+            "color": "#000000",
+            "name_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "number_style": {
+              "@type": "TextStyle",
+              "source_id": "",
+              "extensions": [],
+              "family": "",
+              "height": {
+                "@decimal": "2.822222222222222222222222222"
+              },
+              "color": "#000000",
+              "bold": false,
+              "italic": false
+            },
+            "name_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            },
+            "number_position": {
+              "@type": "Point",
+              "source_id": "",
+              "extensions": [],
+              "x": {
+                "@decimal": "0"
+              },
+              "y": {
+                "@decimal": "0"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "properties": [
+      {
+        "@type": "Property",
+        "source_id": "manufacturer",
+        "extensions": [],
+        "name": "manufacturer",
+        "value": "TI(德州仪器)"
+      },
+      {
+        "@type": "Property",
+        "source_id": "category",
+        "extensions": [],
+        "name": "类别",
+        "value": "Test"
+      },
+      {
+        "@type": "Property",
+        "source_id": "",
+        "extensions": [],
+        "name": "Supplier Part",
+        "value": "TEST-EDGE"
+      }
+    ],
+    "licence": "Test licence"
+  },
+  "footprint": {
+    "@type": "Footprint",
+    "source_id": "",
+    "extensions": [],
+    "name": "SOIC -- 测 8",
+    "items": [
+      {
+        "@type": "Pad",
+        "source_id": "",
+        "extensions": [],
+        "number": "5",
+        "shape": "rect",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "1.016"
+          },
+          "y": {
+            "@decimal": "1.016"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "0"
+        },
+        "layer": "top_copper",
+        "drill": {
+          "@decimal": "0"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "0"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": false
+      },
+      {
+        "@type": "Pad",
+        "source_id": "",
+        "extensions": [],
+        "number": "5",
+        "shape": "rect",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "2.54"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "2.54"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "1.016"
+          },
+          "y": {
+            "@decimal": "1.016"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "0"
+        },
+        "layer": "top_copper",
+        "drill": {
+          "@decimal": "0"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "0"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": false
+      },
+      {
+        "@type": "Pad",
+        "source_id": "",
+        "extensions": [],
+        "number": "5",
+        "shape": "rect",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "5.08"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "5.08"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "1.016"
+          },
+          "y": {
+            "@decimal": "1.016"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "0"
+        },
+        "layer": "top_copper",
+        "drill": {
+          "@decimal": "0"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "0"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": false
+      },
+      {
+        "@type": "Pad",
+        "source_id": "",
+        "extensions": [],
+        "number": "",
+        "shape": "rect",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "7.62"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "7.62"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "1.016"
+          },
+          "y": {
+            "@decimal": "1.016"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "0"
+        },
+        "layer": "top_copper",
+        "drill": {
+          "@decimal": "0"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": true,
+        "paste_margin": {
+          "@decimal": "0"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": false
+      },
+      {
+        "@type": "Pad",
+        "source_id": "",
+        "extensions": [],
+        "number": "M",
+        "shape": "rect",
+        "center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "copper_center": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "0"
+          },
+          "y": {
+            "@decimal": "0"
+          }
+        },
+        "size": {
+          "@type": "Point",
+          "source_id": "",
+          "extensions": [],
+          "x": {
+            "@decimal": "1.016"
+          },
+          "y": {
+            "@decimal": "1.016"
+          }
+        },
+        "vertices": [],
+        "rotation": {
+          "@decimal": "0"
+        },
+        "layer": "top_copper",
+        "drill": {
+          "@decimal": "1.016"
+        },
+        "slot_length": {
+          "@decimal": "0"
+        },
+        "drill_rotation": {
+          "@decimal": "0"
+        },
+        "plated": false,
+        "paste_margin": {
+          "@decimal": "0"
+        },
+        "solder_margin": {
+          "@decimal": "0"
+        },
+        "mechanical_hole": true
+      }
+    ],
+    "licence": ""
+  },
+  "models": [],
+  "model_assets": [],
+  "diagnostics": [],
+  "schema_version": "1.5",
+  "required_features": [
+    "local-mm-y-up"
+  ]
+}
