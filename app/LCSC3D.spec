@@ -17,7 +17,12 @@ a = Analysis(
           + collect_data_files('qt_material', includes=['*.template', 'themes/*.xml', 'resources/source/*.svg'])
           + [(str(root.parent / 'docs/images/sponsorship' / filename), 'docs/images/sponsorship')
              for filename in ('alipay.png', 'wechat.png')],
-    hiddenimports=['zstandard.backend_c'],
+    # Cadence writers are not imported by the current backend entry graph, but
+    # scripts/verify_bundle.py requires every app/lcsc3d module in the PYZ.
+    hiddenimports=['zstandard.backend_c',
+                   'lcsc3d.eda.cadence_capture',
+                   'lcsc3d.eda.cadence_capture_grid',
+                   'lcsc3d.eda.cadence_common'],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
