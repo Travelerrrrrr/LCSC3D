@@ -8,6 +8,58 @@ from lcsc3d.eda.eda_ir import Pad
 
 CAPTURE_UNIT_MM = Decimal('0.254')
 
+# Only accept conventional supply/ground names. Exclude signal-like suffixes
+# even when the rest of the name resembles a supply (e.g. VDD_SENSE).
+_POWER_SUFFIX_EXCLUSIONS = ('SENSE', 'REF', 'EN', 'DET', 'OK', 'FB', 'PG')
+POWER_NAME = re.compile(
+    r'(?:[ADPSE]GND|GND[AD]?|[AD]VSS|VSS(?:A|IO)?|VBUS|VBAT|VEE|'
+    r'(?:GND|VSS)(?P<ground_suffix>_[A-Z0-9_]+|[0-9]+)|'
+    r'(?:A|D|IO|P)?(?:VDD|VCC)(?P<supply_suffix>[A-Z0-9_]*))',
+    re.IGNORECASE | re.ASCII,
+)
+
+
+def is_power_pin_name(name) -> bool:
+    """Recognize a conventional supply or ground name as a whole string."""
+    match = POWER_NAME.fullmatch(name.strip())
+    if match is None:
+        return False
+    suffix = (match['ground_suffix'] or match['supply_suffix'] or '').upper()
+    return not any(signal in suffix for signal in _POWER_SUFFIX_EXCLUSIONS)
+
+
+def effective_electrical(electrical, name) -> str:
+    """Use recognized power names to resolve ambiguous source types."""
+    if electrical in ('unspecified', 'bidirectional', 'passive') and is_power_pin_name(name):
+        return 'power'
+    return electrical
+
+
+def unique_pin_names(pins) -> tuple[str, ...]:
+    """Allocate names across a whole package, including stacked aliases.
+
+    Reserve every original name first. Repeated power names are permitted;
+    every non-power name must be distinct, including from power names.
+    """
+    reserved = {name.casefold() for name, _ in pins}
+    seen = {name.casefold() for name, power in pins if power}
+    next_suffix = {}
+    names = []
+    for name, power in pins:
+        key = name.casefold()
+        if not name or power or key not in seen:
+            names.append(name)
+            seen.add(key)
+            continue
+        suffix = next_suffix.get(key, 2)
+        while f'{name}_{suffix}'.casefold() in reserved:
+            suffix += 1
+        alias = f'{name}_{suffix}'
+        reserved.add(alias.casefold())
+        next_suffix[key] = suffix + 1
+        names.append(alias)
+    return tuple(names)
+
 
 def pad_pin_names(footprint) -> tuple[str, ...]:
     """Return one name per Pad in item order, with empty names for skipped pads.
