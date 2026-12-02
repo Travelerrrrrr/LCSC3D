@@ -56,5 +56,89 @@
     "code": "capture_rect_square_corners",
     "message": "圆角矩形按直角绘制",
     "detail": {}
+  },
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge397",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "A1B12",
+      "electrical": "unspecified",
+      "name": "GND"
+    }
+  },
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge418",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "A4B9",
+      "electrical": "unspecified",
+      "name": "VBUS"
+    }
+  },
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge607",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "B4A9",
+      "electrical": "unspecified",
+      "name": "VBUS"
+    }
+  },
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge628",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "B1A12",
+      "electrical": "unspecified",
+      "name": "GND"
+    }
+  },
+  {
+    "part": "C2765186",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_pin_renamed",
+    "message": "重名的非电源引脚已加后缀",
+    "detail": {
+      "renamed": [
+        {
+          "number": "14_2",
+          "original": "EH",
+          "name": "EH_2"
+        },
+        {
+          "number": "13",
+          "original": "EH",
+          "name": "EH_3"
+        },
+        {
+          "number": "13_2",
+          "original": "EH",
+          "name": "EH_4"
+        }
+      ]
+    }
   }
 ]

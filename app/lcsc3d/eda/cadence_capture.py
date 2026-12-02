@@ -28,7 +28,7 @@ CAPTURE = TargetCapabilities('Capture 17.2+ (Beta)', ('Library XML (Capture 17.2
                              frozenset(), frozenset())
 
 _PIN_TYPES = {'unspecified': 4, 'input': 0, 'bidirectional': 1, 'output': 2, 'open_collector': 3,
-              'passive': 4, 'tri_state': 5, 'open_emitter': 6}
+              'passive': 4, 'tri_state': 5, 'open_emitter': 6, 'power': 7, 'power_in': 7, 'power_out': 7}
 _LINE_STYLES = {'solid': 0, 'dash': 1, 'dot': 2, 'dash_dot': 3}
 _SCHEMA = '{http://www.w3.org/2001/XMLSchema-instance}noNamespaceSchemaLocation'
 _FIELDS = ('1ST', '2ND', '3RD', '4TH', '5TH', '6TH', '7TH')
@@ -39,7 +39,10 @@ _PIN_FLAGS = ('IsLong', 'IsClock', 'IsDot', 'IsLeftPointing', 'IsRightPointing',
 _VIEW_FLAGS = ('IsPinNumbersVisible', 'IsPinNamesRotated', 'IsPinNamesVisible')
 _PIN_NUMBER_ERROR = 'Capture 符号引脚编号为空或重复'
 _MESSAGES = {
-    'capture_hidden_power_pin': '隐藏电源引脚按无源引脚导出',
+    'capture_power_by_name': '按引脚名识别为电源引脚',
+    'capture_hidden_power_pin': '隐藏电源引脚在 Capture 中会按同名全局网络隐式连接',
+    'capture_hidden_pin_shown': '非电源隐藏引脚已改为可见（Capture 只允许电源引脚隐藏）',
+    'capture_pin_renamed': '重名的非电源引脚已加后缀',
     'capture_power_out': '电源输出引脚按通用电源引脚导出',
     'capture_pin_type_fallback': '不受支持的引脚电气类型按无源导出',
     'capture_quantized': '尺寸或坐标已舍入至 10 mil 单位',
@@ -65,17 +68,27 @@ def _check_policy(policy):
         raise DownloadError('Capture 引脚电气类型策略不受支持')
 
 
-def capture_pin_type(pin, policy='source'):
-    """Return the Capture type code and an optional warning code."""
-    _check_policy(policy)
-    selected = pin.electrical if policy == 'source' else policy
-    if selected in ('power', 'power_in'):
-        return (7, None) if pin.visible else (4, 'capture_hidden_power_pin')
+def _pin_type_warnings(pin, policy):
+    selected = cadence_common.effective_electrical(pin.electrical, pin.name) if policy == 'source' else policy
+    warnings = []
+    code = _PIN_TYPES.get(selected)
+    if code is None:
+        code = 4
+        warnings.append('capture_pin_type_fallback')
+    if not pin.visible:
+        warnings.append('capture_hidden_power_pin' if code == 7 else 'capture_hidden_pin_shown')
     if selected == 'power_out':
-        return 7, 'capture_power_out'
-    if selected in _PIN_TYPES:
-        return _PIN_TYPES[selected], None
-    return 4, 'capture_pin_type_fallback'
+        warnings.append('capture_power_out')
+    if policy == 'source' and selected != pin.electrical:
+        warnings.append('capture_power_by_name')
+    return code, warnings
+
+
+def capture_pin_type(pin, policy='source'):
+    """Return the Capture type code and the primary warning code, if any."""
+    _check_policy(policy)
+    code, warnings = _pin_type_warnings(pin, policy)
+    return code, warnings[0] if warnings else None
 
 
 class _Report:
@@ -322,20 +335,41 @@ def _lib_part(unit, cell_name, props, value, ref, aliases, check, policy, report
     view.extend(shapes)
     physical = _node('PhysicalPart')
     for pin, aligned in zip(pins, result.pins):
-        code, warning = capture_pin_type(pin, policy)
-        if warning:
-            report.add(warning, pin, number=aligned.number, electrical=pin.electrical if policy == 'source' else policy)
+        code, warnings = _pin_type_warnings(pin, policy)
+        name = _clean(pin.name) or aligned.number
+        visible = int(pin.visible or code != 7)
+        for warning in warnings:
+            detail = dict(number=aligned.number, electrical=pin.electrical if policy == 'source' else policy)
+            if warning in ('capture_power_by_name', 'capture_hidden_power_pin', 'capture_hidden_pin_shown'):
+                detail['name'] = name
+            report.add(warning, pin, **detail)
         for number in (aligned.number, *aliases.get(pin.number, ())):
             position = len(physical) - 1
             node = _node('SymbolPinScalar', hotptX=aligned.hot[0], hotptY=aligned.hot[1],
-                         name=_clean(pin.name) or aligned.number, position=position,
-                         startX=aligned.start[0], startY=aligned.start[1], type=code, visible=int(pin.visible))
+                         name=name, position=position, startX=aligned.start[0], startY=aligned.start[1],
+                         type=code, visible=visible)
             flags = (True, pin.clock, pin.inverted, False, False, False, False, False, pin.number_visible)
             node.extend(_node(tag, val=int(flag)) for tag, flag in zip(_PIN_FLAGS, flags))
             view.append(node)
             physical.append(_node('PinNumber', number=number, position=position))
     lib_part.extend((view, physical))
     return lib_part
+
+
+def _rename_pins(package, symbol, report):
+    # The Allegro netlister's pstchip covers the whole Package, including all
+    # units and stacked aliases. Keep names unique across that same scope.
+    pins = package.findall('LibPart/NormalView/SymbolPinScalar/Defn')
+    numbers = package.findall('LibPart/PhysicalPart/PinNumber/Defn')
+    names = cadence_common.unique_pin_names([(pin.get('name'), pin.get('type') == '7') for pin in pins])
+    renamed = []
+    for pin, number, name in zip(pins, numbers, names, strict=True):
+        original = pin.get('name')
+        if original != name:
+            pin.set('name', name)
+            renamed.append(dict(number=number.get('number'), original=original, name=name))
+    if renamed:
+        report.add('capture_pin_renamed', symbol, renamed=renamed)
 
 
 def symbol_package(component, name, check=lambda: None, *, electrical_policy='source', ascii_safe=True,
@@ -371,6 +405,7 @@ def symbol_package(component, name, check=lambda: None, *, electrical_policy='so
         cell_name = name + (_section(index) if multi else '')
         package.append(_lib_part(unit, cell_name, props, component.title or symbol.name, reference,
                                  stacked, check, electrical_policy, report))
+    _rename_pins(package, symbol, report)
     if report.max_error > CAPTURE_UNIT_MM * Decimal('0.000001'):
         report.add('capture_quantized', symbol, max_error_mm=float(report.max_error))
     return package, report.entries
@@ -507,6 +542,7 @@ def _validate_view(view, physical, numbers):
         attrs, mapping = pin[0].attrib, number[0].attrib
         _xml_require(attrs['position'] == mapping['position'] == str(index), 'PinNumber position')
         _xml_require(attrs['type'] in tuple('01234567') and attrs['visible'] in ('0', '1'), 'SymbolPinScalar')
+        _xml_require(attrs['visible'] == '1' or attrs['type'] == '7', 'SymbolPinScalar visible')
         n = mapping['number']
         _xml_require(n and n not in numbers, 'PinNumber number')
         numbers.add(n)
@@ -558,6 +594,10 @@ def validate_capture_xml(payload: bytes) -> list[dict]:
                 _xml_require(part.tag == 'LibPart' and part[0].get('CellName') == cell_name, 'LibPart')
                 _children_are(part, 'NormalView', 'PhysicalPart')
                 off_grid += _validate_view(part[1], part[2], numbers)
+            pin_names = package.findall('LibPart/NormalView/SymbolPinScalar/Defn')
+            non_power = [pin.get('name').casefold() for pin in pin_names if pin.get('type') != '7']
+            power = {pin.get('name').casefold() for pin in pin_names if pin.get('type') == '7'}
+            _xml_require(len(non_power) == len(set(non_power)) and power.isdisjoint(non_power), 'SymbolPinScalar name')
             summaries.append(dict(name=name, units=units, pins=len(numbers), off_grid_pins=off_grid))
         return summaries
     except (ET.ParseError, ValueError, LookupError) as exc:

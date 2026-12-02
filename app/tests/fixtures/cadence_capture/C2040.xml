@@ -278,7 +278,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="-10" hotptY="190" name="GND" position="4" startX="-10" startY="180" type="1" visible="1" />
+          <Defn hotptX="-10" hotptY="190" name="GND" position="4" startX="-10" startY="180" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>
@@ -488,7 +488,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="-90" hotptY="-210" name="DVDD" position="11" startX="-90" startY="-200" type="1" visible="1" />
+          <Defn hotptX="-90" hotptY="-210" name="DVDD" position="11" startX="-90" startY="-200" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>
@@ -548,7 +548,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="-20" hotptY="-210" name="IOVDD" position="13" startX="-20" startY="-200" type="1" visible="1" />
+          <Defn hotptX="-20" hotptY="-210" name="IOVDD" position="13" startX="-20" startY="-200" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>
@@ -758,7 +758,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="-10" hotptY="-210" name="IOVDD" position="20" startX="-10" startY="-200" type="1" visible="1" />
+          <Defn hotptX="-10" hotptY="-210" name="IOVDD" position="20" startX="-10" startY="-200" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>
@@ -1058,7 +1058,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="0" hotptY="-210" name="IOVDD" position="30" startX="0" startY="-200" type="1" visible="1" />
+          <Defn hotptX="0" hotptY="-210" name="IOVDD" position="30" startX="0" startY="-200" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>
@@ -1388,7 +1388,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="-80" hotptY="-210" name="DVDD" position="41" startX="-80" startY="-200" type="1" visible="1" />
+          <Defn hotptX="-80" hotptY="-210" name="DVDD" position="41" startX="-80" startY="-200" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>
@@ -1418,7 +1418,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="10" hotptY="-210" name="IOVDD" position="42" startX="10" startY="-200" type="1" visible="1" />
+          <Defn hotptX="10" hotptY="-210" name="IOVDD" position="42" startX="10" startY="-200" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>
@@ -1808,7 +1808,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="20" hotptY="-210" name="IOVDD" position="55" startX="20" startY="-200" type="1" visible="1" />
+          <Defn hotptX="20" hotptY="-210" name="IOVDD" position="55" startX="20" startY="-200" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>
@@ -1838,7 +1838,7 @@
           </IsNumberVisible>
         </SymbolPinScalar>
         <SymbolPinScalar>
-          <Defn hotptX="30" hotptY="-210" name="IOVDD" position="56" startX="30" startY="-200" type="1" visible="1" />
+          <Defn hotptX="30" hotptY="-210" name="IOVDD" position="56" startX="30" startY="-200" type="7" visible="1" />
           <IsLong>
             <Defn val="1" />
           </IsLong>

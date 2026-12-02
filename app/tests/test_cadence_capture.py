@@ -28,13 +28,12 @@ FIXTURES = Path(__file__).parent / 'fixtures'
 GOLDEN = FIXTURES / 'cadence_capture'
 
 
-def fixture_components():
+def fixture_cases():
     archive = json.loads(gzip.decompress((FIXTURES / 'official_ad_cases.json.gz').read_bytes()))
-    cases = {case['part']: case['data'] for case in archive['cases']}
-    for file in sorted(FIXTURES.glob('C*.json')):
-        if file.stem[1:].isdigit():
-            cases[file.stem] = json.loads(file.read_text('utf-8'))
-    return {part: parse_component(cases[part], part) for part in sorted(cases)}
+    archived = [(case['part'], case['data']) for case in archive['cases']]
+    standalone = [(file.stem, json.loads(file.read_text('utf-8'))) for file in sorted(FIXTURES.glob('C*.json'))
+                  if file.stem[1:].isdigit()]
+    return archived, standalone
 
 
 def pin_nodes(unit):
@@ -47,9 +46,9 @@ def point(attrs, prefix):
     return int(attrs[prefix + 'X']), int(attrs[prefix + 'Y'])
 
 
-def with_first_pin(component, **changes):
+def with_pin(component, pin_number='1', **changes):
     unit = component.symbol.units[0]
-    index = next(i for i, item in enumerate(unit.items) if isinstance(item, Pin))
+    index = next(i for i, item in enumerate(unit.items) if isinstance(item, Pin) and item.number == pin_number)
     items = list(unit.items)
     items[index] = replace(items[index], **changes)
     return replace(component, symbol=replace(component.symbol, units=(
@@ -84,7 +83,9 @@ class CaptureGridTests(unittest.TestCase):
 class CaptureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.components = fixture_components()
+        cls.archived, cls.standalone = fixture_cases()
+        cls.components = {part: parse_component(data, part)
+                          for part, data in sorted(dict(cls.archived + cls.standalone).items())}
         cls.edge = loads((FIXTURES / 'cadence_capture_edge.json').read_text('utf-8'))
 
     def setUp(self):
@@ -138,6 +139,14 @@ class CaptureTests(unittest.TestCase):
                 self.assertTrue(all(x % GRID == y % GRID == 0 for x, y in points))
         self.assertEqual([dumps(component) for component in components], snapshots)
 
+    def test_every_archive_and_standalone_variant_and_edge_passes_validation(self):
+        # Some part numbers occur in both sources. Validate each variant independently.
+        components = [parse_component(data, part) for part, data in self.archived + self.standalone]
+        components.append(self.edge)
+        payload, errors, _ = build_capture_library(components, 'AllFixtureVariants')
+        self.assertEqual(errors, {})
+        self.assertEqual(len(validate_capture_xml(payload)), len(components))
+
     def test_shift_only_geometry_matches_decimal_rounding_and_reported_shift(self):
         component = self.components['C23922']
         payload, errors, report = build_capture_library([component], 'ShiftOnly')
@@ -182,16 +191,18 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual([u[0].get('CellName') for u in units], ['Capture_EdgeA', 'Capture_EdgeB'])
         pins = dict(chain for unit in units for chain in pin_nodes(unit).items())
         self.assertEqual(list(pin_nodes(units[0])), ['1', '2', '3', '4', '5', '5_2', '5_3', '6', '7'])
-        codes = [7, 4, 7, 7, 4, 4, 3, 6, 5, 4, 0, 2, 1, 4]
+        codes = [7, 7, 7, 7, 4, 4, 3, 6, 5, 4, 0, 2, 1, 4]
         self.assertEqual([int(pins[str(n)][0].get('type')) for n in range(1, 15)], codes)
-        self.assertEqual(pins['2'][0].get('visible'), '0')
+        self.assertEqual([p[0].get('visible') for n, p in pins.items() if n != '2'], ['1'] * (len(pins) - 1))
+        self.assertEqual(tuple(pins['2'][0].get(field) for field in ('name', 'type', 'visible')), ('P2', '7', '0'))
         self.assertEqual(pins['14'][0].get('name'), '14')
         self.assertEqual(pins['5'].find('IsDot/Defn').get('val'), '1')
         self.assertEqual(pins['6'].find('IsClock/Defn').get('val'), '1')
         self.assertEqual(pins['7'].find('IsNumberVisible/Defn').get('val'), '0')
-        for alias in ('5_2', '5_3'):
+        for offset, (alias, name) in enumerate((('5_2', 'P5_2'), ('5_3', 'P5_3')), 1):
             stacked = pins[alias]
-            self.assertEqual({**stacked[0].attrib, 'position': pins['5'][0].get('position')}, pins['5'][0].attrib)
+            self.assertEqual(stacked[0].attrib, {**pins['5'][0].attrib, 'name': name,
+                                                  'position': str(int(pins['5'][0].get('position')) + offset)})
             self.assertEqual([ET.tostring(f) for f in stacked[1:]], [ET.tostring(f) for f in pins['5'][1:]])
         view = units[0].find('NormalView')
         self.assertEqual(view.find('IsPinNamesVisible/Defn').get('val'), '1')
@@ -209,11 +220,15 @@ class CaptureTests(unittest.TestCase):
             'capture_hidden_power_pin': 1, 'capture_power_out': 1, 'capture_pin_type_fallback': 2,
             'capture_quantized': 1, 'capture_rect_square_corners': 1, 'capture_stroke_width': 1,
             'capture_text_rotation': 1, 'capture_text_approx': 1, 'capture_pin_label_partial': 1,
-            'capture_stacked_pins': 1, 'capture_property_skipped': 1, 'capture_property_ascii': 2,
+            'capture_stacked_pins': 1, 'capture_property_skipped': 1, 'capture_property_ascii': 2, 'capture_pin_renamed': 1,
         })
         self.assertTrue(all(set(e) == {'part', 'domain', 'target', 'source_id', 'severity', 'code', 'message', 'detail'}
                             for e in report))
         self.assertEqual(next(e['detail']['max_error_mm'] for e in report if e['code'] == 'capture_quantized'), 0.1)
+        hidden, = [e for e in report if e['code'] == 'capture_hidden_power_pin']
+        self.assertEqual(hidden['severity'], 'warning')
+        self.assertEqual(hidden['message'], '隐藏电源引脚在 Capture 中会按同名全局网络隐式连接')
+        self.assertEqual(hidden['detail'], {'number': '2', 'name': 'P2', 'electrical': 'power'})
         self.assertEqual([e['detail']['original'] for e in report if e['code'] == 'capture_property_ascii'],
                          ['TI(德州仪器)', '测试 fixture'])
         warnings = conversion_warnings(report, self.edge.part)
@@ -225,14 +240,110 @@ class CaptureTests(unittest.TestCase):
         self.assertFalse(errors)
         validate_capture_xml(payload)
         self.assertIn('TI(德州仪器)'.encode(), payload)
-        self.assertEqual({p.get('type') for p in ET.fromstring(payload).findall('.//SymbolPinScalar/Defn')}, {'4'})
+        self.assertEqual({(p.get('type'), p.get('visible'))
+                          for p in ET.fromstring(payload).findall('.//SymbolPinScalar/Defn')}, {('4', '1')})
         self.assertFalse({e['code'] for e in report} & {
             'capture_hidden_power_pin', 'capture_power_out', 'capture_pin_type_fallback', 'capture_property_ascii',
+            'capture_power_by_name',
         })
+        shown, = [e for e in report if e['code'] == 'capture_hidden_pin_shown']
+        self.assertEqual(shown['detail'], {'number': '2', 'name': 'P2', 'electrical': 'passive'})
+        pin = Pin(name='VDD', electrical='bidirectional', visible=False)
+        self.assertEqual(capture_pin_type(pin, 'passive'), (4, 'capture_hidden_pin_shown'))
         with self.assertRaisesRegex(DownloadError, '电气类型策略'):
             symbol_package(self.edge, 'Edge', electrical_policy='invalid')
-        self.assertEqual(capture_pin_type(Pin(electrical='power_in', visible=False)), (4, 'capture_hidden_power_pin'))
+        self.assertEqual(capture_pin_type(Pin(electrical='power_in', visible=False)), (7, 'capture_hidden_power_pin'))
         self.assertEqual(capture_pin_type(Pin(electrical='source_type_99')), (4, 'capture_pin_type_fallback'))
+
+    def test_hidden_pin_types_and_warnings(self):
+        for number, electrical, name, code, visible, codes in (
+                ('1', 'input', 'GND', 0, '1', ('capture_hidden_pin_shown',)),
+                ('1', 'source_type_99', 'P1', 4, '1', ('capture_pin_type_fallback', 'capture_hidden_pin_shown')),
+                ('2', 'power_in', 'P2', 7, '0', ('capture_hidden_power_pin',)),
+                ('1', 'power_out', 'P1', 7, '0', ('capture_hidden_power_pin', 'capture_power_out')),
+                ('1', 'bidirectional', 'VBUS', 7, '0', ('capture_hidden_power_pin', 'capture_power_by_name')),
+        ):
+            with self.subTest(electrical=electrical):
+                component = with_pin(self.edge, number, electrical=electrical, name=name, visible=False)
+                payload, errors, report = build_capture_library([component], 'Visibility')
+                self.assertEqual(errors, {})
+                validate_capture_xml(payload)
+                pin = pin_nodes(ET.fromstring(payload).find('Package/LibPart'))[number][0]
+                self.assertEqual((pin.get('type'), pin.get('visible')), (str(code), visible))
+                rows = [e for e in report if e['detail'].get('number') == number]
+                self.assertEqual(tuple(e['code'] for e in rows), codes)
+                self.assertEqual({e['severity'] for e in rows}, {'warning'})
+                for row in rows:
+                    self.assertEqual(row['detail']['electrical'], electrical)
+                    if row['code'] in ('capture_hidden_pin_shown', 'capture_hidden_power_pin', 'capture_power_by_name'):
+                        self.assertEqual(row['detail']['name'], name)
+                self.assertEqual(capture_pin_type(Pin(name=name, electrical=electrical, visible=False)), (code, codes[0]))
+
+    def test_repeated_power_names_keep_their_type_and_name(self):
+        for part, expected in (
+                ('C2040', {'IOVDD': ['49', '42', '33', '22', '10', '1'], 'DVDD': ['50', '23'], 'GND': ['57']}),
+                ('C23922', {'VDD': ['1', '24', '48'], 'VSS': ['23', '47']}),
+        ):
+            with self.subTest(part=part):
+                payload, errors, report = build_capture_library([self.components[part]], part)
+                self.assertEqual(errors, {})
+                validate_capture_xml(payload)
+                pins = {number: node[0] for unit in ET.fromstring(payload).findall('Package/LibPart')
+                        for number, node in pin_nodes(unit).items()}
+                for name, numbers in expected.items():
+                    self.assertEqual([n for n, pin in pins.items() if pin.get('name') == name], numbers)
+                    self.assertEqual({pins[n].get('type') for n in numbers}, {'7'})
+                self.assertFalse(any(e['code'] == 'capture_pin_renamed' for e in report))
+                inferred = [e for e in report if e['code'] == 'capture_power_by_name']
+                self.assertEqual({(e['detail']['number'], e['detail']['name'], e['detail']['electrical'])
+                                  for e in inferred},
+                                 {(n, name, 'bidirectional') for name, numbers in expected.items() for n in numbers}
+                                 if part == 'C2040' else set())
+                self.assertEqual(len(inferred), 9 if part == 'C2040' else 0)
+                self.assertTrue(all(e['severity'] == 'warning' for e in inferred))
+
+    def test_connector_stack_names_in_emission_order(self):
+        for part, ascii_safe, power, mounts in (
+                ('C2765186', True, {'GND': ('A1B12', 'B1A12'), 'VBUS': ('A4B9', 'B4A9')},
+                 ['14', '14_2', '13', '13_2']),
+                ('C2765186', False, {'GND': ('A1B12', 'B1A12'), 'VBUS': ('A4B9', 'B4A9')},
+                 ['14', '14_2', '13', '13_2']),
+                ('C456012', True, {'GND': ('A12', 'B12'), 'VBUS': ('A9', 'B9')}, ['7', '7_2', '7_3', '7_4']),
+        ):
+            with self.subTest(part=part, ascii_safe=ascii_safe):
+                payload, errors, report = build_capture_library([self.components[part]], part, ascii_safe=ascii_safe)
+                self.assertEqual(errors, {})
+                validate_capture_xml(payload)
+                pins = {n: node[0] for n, node in pin_nodes(ET.fromstring(payload).find('Package/LibPart')).items()}
+                expected = list(zip(mounts, ('EH', 'EH_2', 'EH_3', 'EH_4'), strict=True))
+                self.assertEqual([(n, pin.get('name')) for n, pin in pins.items() if pin.get('name').startswith('EH')],
+                                 expected)
+                self.assertEqual({pins[n].get('type') for n in mounts}, {'4'})
+                for name, numbers in power.items():
+                    self.assertEqual(tuple(n for n, pin in pins.items() if pin.get('name') == name), numbers)
+                    self.assertEqual({pins[n].get('type') for n in numbers}, {'7'})
+                renamed, = [e for e in report if e['code'] == 'capture_pin_renamed']
+                self.assertEqual(renamed['severity'], 'warning')
+                self.assertEqual(renamed['detail'], {'renamed': [dict(number=n, original='EH', name=name)
+                                                                 for n, name in expected[1:]]})
+
+    def test_names_are_allocated_across_units_and_power_aliases(self):
+        first = with_pin(self.edge, name='G\x00ND', electrical='input')
+        second_unit = first.symbol.units[1]
+        second = replace(second_unit, items=(replace(second_unit.items[0], name='gnd', electrical='power'),
+                                             *second_unit.items[1:]))
+        component = replace(first, symbol=replace(first.symbol, units=(first.symbol.units[0], second)))
+        payload, errors, report = build_capture_library([component], 'PackageNames',
+                                                        pin_aliases={component.part: {'8': ('8_2',)}})
+        self.assertEqual(errors, {})
+        validate_capture_xml(payload)
+        before, after = ET.fromstring(payload).findall('Package/LibPart')
+        self.assertEqual(pin_nodes(before)['1'][0].get('name'), 'GND_2')
+        pins = pin_nodes(after)
+        self.assertEqual([(pins[n][0].get('name'), pins[n][0].get('type')) for n in ('8', '8_2')],
+                         [('gnd', '7')] * 2)
+        renamed, = [e for e in report if e['code'] == 'capture_pin_renamed']
+        self.assertEqual(renamed['detail'], {'renamed': [dict(number='1', original='GND', name='GND_2')]})
 
     def test_names_links_alias_overrides_and_section_letters(self):
         base = self.components['C23922']
@@ -324,13 +435,13 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(errors, {(oversized.part, FORMAT): 'Capture 属性值超出长度限制：Library Licence'})
 
     def test_conversion_errors_and_partial_success_are_logged(self):
-        diagonal = with_first_pin(self.edge, body=Point(D('1'), D('1')))
-        duplicate = with_first_pin(self.edge, number='8')
+        diagonal = with_pin(self.edge, body=Point(D('1'), D('1')))
+        duplicate = with_pin(self.edge, number='8')
         unit = self.edge.symbol.units[0]
         region = replace(unit, items=unit.items + (Graphic(kind='region', source_id='unsupported'),))
         unsupported = replace(self.edge, part='C90000002', symbol=replace(self.edge.symbol, units=(region,)))
         for component, message in ((diagonal, '非零的水平或垂直'), (duplicate, '编号为空或重复'),
-                                   (with_first_pin(self.edge, number=''), '编号为空或重复')):
+                                   (with_pin(self.edge, number=''), '编号为空或重复')):
             with self.subTest(message=message), self.assertRaisesRegex(DownloadError, message):
                 symbol_package(component, 'Broken')
         with self.assertRaises(EdaError) as error:
@@ -348,10 +459,25 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(failure['causes'][0]['eda_code'], 'unsupported_primitive')
         approximation, = [row for row in rows if row['event'] == 'export.approximation']
         self.assertEqual((approximation['part'], approximation['target']), (self.edge.part, 'capture'))
-        self.assertIn('capture_hidden_power_pin', approximation['warnings'])
+        self.assertTrue({'capture_hidden_power_pin', 'capture_pin_renamed'} <= set(approximation['warnings']))
         self.assertNotIn('TI(德州仪器)', json.dumps(rows, ensure_ascii=False))
         self.assertTrue(any(row['event'] == 'export.capture_library.started' and row['count'] == 2 for row in rows))
         self.assertIsNone(build_capture_library([unsupported], 'Failed')[0])
+
+    def test_pin_rule_warnings_appear_in_logs_and_conversion_results(self):
+        configure_logging(directory=self.log_dir)
+        component = with_pin(self.edge, name='VBUS', electrical='bidirectional')
+        component = with_pin(component, '7', visible=False)
+        payload, errors, report = build_capture_library([component], 'PinRules')
+        self.assertEqual(errors, {})
+        validate_capture_xml(payload)
+        warnings = conversion_warnings(report, component.part)
+        self.assertIn('按引脚名识别为电源引脚', warnings)
+        self.assertIn('重名的非电源引脚已加后缀', warnings)
+        rows = [json.loads(line) for line in (self.log_dir / 'LCSC3D.log').read_text('utf-8').splitlines()]
+        approximation, = [row for row in rows if row['event'] == 'export.approximation']
+        self.assertTrue({'capture_power_by_name', 'capture_hidden_power_pin', 'capture_hidden_pin_shown', 'capture_pin_renamed'}
+                        <= set(approximation['warnings']))
 
     def test_cancellation_propagates_from_an_item(self):
         calls = 0
@@ -382,6 +508,16 @@ class CaptureTests(unittest.TestCase):
             with self.subTest(issue=issue), self.assertRaises(DownloadError):
                 root = ET.fromstring(payload)
                 tamper(root)
+                validate_capture_xml(ET.tostring(root))
+
+    def test_validator_rejects_illegal_visibility_and_cross_unit_names(self):
+        payload, _, _ = build_capture_library([self.edge], 'Validator')
+        for field, value in (('visible', '0'), ('name', 'p5_2'), ('name', 'p2')):
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(
+                    DownloadError, f'SymbolPinScalar {field}$'):
+                root = ET.fromstring(payload)
+                unit = root.findall('Package/LibPart')[1]
+                pin_nodes(unit)['8'][0].set(field, value)
                 validate_capture_xml(ET.tostring(root))
 
     def test_graphic_style_errors_and_path_contours(self):

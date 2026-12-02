@@ -31,7 +31,7 @@ IR 使用 Decimal 毫米及 Y 轴向上坐标。Capture 使用 10 mil（0.254 mm
 
 ## 引脚电气类型
 
-默认跟随来源电气类型，也可按 KiCad 的策略选项统一覆盖。
+默认使用 `source` 策略，根据下表转换来源电气类型。`unspecified`、`bidirectional`、`passive` 的引脚名若符合电源规则，按 Power 导出。显式选择 `passive` 等覆盖策略时，使用所选类型，跳过按名称识别。
 
 | IR 类型 | Capture 类型及编码 |
 | --- | --- |
@@ -42,12 +42,33 @@ IR 使用 Decimal 毫米及 Y 轴向上坐标。Capture 使用 10 mil（0.254 mm
 | passive、unspecified | Passive (4) |
 | tri_state | 3-State (5) |
 | open_emitter | Open Emitter (6) |
-| power、power_in（可见） | Power (7) |
-| power、power_in（隐藏） | Passive (4)，报警 |
+| power、power_in | Power (7) |
 | power_out | Power (7)，报警 |
 | free、no_connect、其他未知类型 | Passive (4)，报警 |
 
-Capture 隐藏电源引脚会按引脚名自动连接全局网络，隐藏的 power 和 power_in 按无源引脚导出以避免这一行为。power_out 缺少独立的目标类型，按通用 Power 导出。引脚须为非零水平或垂直线段，编号在整个 Package 内非空且唯一。
+识别时先去掉名称两端的空白，再对全名进行不区分大小写的匹配。
+
+| 电源族 | 匹配范围 |
+| --- | --- |
+| 地 | `GND`、`AGND`、`DGND`、`PGND`、`SGND`、`EGND`、`GNDA`、`GNDD`、`VSS`、`VSSA`、`VSSIO`、`AVSS`、`DVSS`，以及 `GND` 或 `VSS` 后接数字或下划线后缀 |
+| 电源 | `VDD` 或 `VCC`，可带 `A`、`D`、`IO`、`P` 前缀及后缀，例如 `VDDA`、`VDDIO`、`VDD_CORE`、`VDDS_DDR`、`VDDSHV6`、`VCC3V3`、`VCCIO`、`IOVDD`、`DVDD`、`AVDD`、`PVDD`、`AVCC`、`DVCC` |
+| 其他 | `VBUS`、`VBAT`、`VEE` |
+
+后缀仅允许 ASCII 字母、数字及下划线，且不得包含 `SENSE`、`REF`、`EN`、`DET`、`OK`、`FB`、`PG`。`VIN`、`VOUT`、`VREF*`、`EN`、`SW`、`EH`、`NC`、`N/C`、`USB_VDD` 或含 `#`、`/`、内部空白的名称均不匹配。
+
+## 引脚可见性与重名
+
+| 导出类型及 IR 可见性 | XML 规则 | 报告代码 |
+| --- | --- | --- |
+| Power，隐藏 | `type="7"`、`visible="0"`，按引脚名隐式连接到同名全局网络 | `capture_hidden_power_pin` |
+| Power，可见 | `type="7"`、`visible="1"` | 按名称识别时为 `capture_power_by_name`，`power_out` 转换时为 `capture_power_out` |
+| 非 Power，隐藏 | `visible="1"` | `capture_hidden_pin_shown` |
+| 非 Power，可见 | `visible="1"` | 未知类型回退为 Passive 时为 `capture_pin_type_fallback` |
+
+同一引脚可以触发多条警告。例如隐藏的未知类型同时记录类型回退和改为可见。
+引脚须为非零水平或垂直线段，编号在整个 Package 内非空且唯一。
+
+名称比较不区分大小写，范围覆盖整个 Package 的所有单元和叠放副本，与 Allegro netlister 的 `pstchip` 范围一致。Power 引脚可以同名。对非 Power 引脚，按单元顺序输出，每个原始引脚后紧跟其叠放副本。首个非 Power 名称保留，后续重名或与 Power 重名时，从 `_2` 开始选用最小可用后缀。所有原始名称和已分配的名称均保留占位。空名称在分配前回退为原引脚编号。每个 Package 的重命名汇总在一条 `capture_pin_renamed` 警告中，包含引脚编号、原名及新名。Allegro 封装只输出焊盘编号。
 
 ## 名称、封装和属性
 
@@ -62,7 +83,10 @@ Capture 隐藏电源引脚会按引脚名自动连接全局网络，隐藏的 po
 
 | 级别 | 代码 | 含义 |
 | --- | --- | --- |
-| warning | capture_hidden_power_pin | 隐藏电源引脚改为无源 |
+| warning | capture_power_by_name | 按引脚名识别为电源引脚，记录原电气类型 |
+| warning | capture_hidden_power_pin | 隐藏电源引脚在 Capture 中会按同名全局网络隐式连接 |
+| warning | capture_hidden_pin_shown | 非电源隐藏引脚已改为可见 |
+| warning | capture_pin_renamed | 重名的非电源引脚已加后缀 |
 | warning | capture_power_out | 电源输出改为通用电源 |
 | warning | capture_pin_type_fallback | 未支持电气类型改为无源 |
 | warning | capture_quantized | 10 mil 量化误差及最大误差 |
@@ -86,3 +110,10 @@ Capture 隐藏电源引脚会按引脚名自动连接全局网络，隐藏的 po
 ## 验证范围
 
 现有自动化测试验证 XML 结构、属性、单元与引脚编号对应关系、包围盒、网格位置、错误隔离及确定性输出。Beta 阶段仍需在真实 Capture 17.2+ 中验证 XML 导入、OLB 保存及重新打开、符号显示与连线（尤其是折线和叠放引脚）、ERC、电源全局网络行为，以及与 Allegro 封装的网表联动。
+
+在 OrCAD Capture 17.4-2019 S039 上复测时，将新 XML 导入 OLB 并放置器件，通过 **Tools > Create Netlist > PCB Editor** 使用 Allegro netlister 生成网表。确认没有 ORCAP-36047（不可见的非电源引脚）或 ORCAP-36041（引脚重名），并核对以下结果。
+
+- edge（C90000001）的 2 号引脚 P2 是隐藏的 Power，引脚通过名称隐式连接到全局网络 P2。核对 `pstchip` 中的引脚类型及网表中的网络归属。
+- C2040 的 IOVDD（49、42、33、22、10、1）和 DVDD（50、23）均为 Power，各组保留同名。C23922 的 VDD 和 VSS 同样保留电源重名。
+- C2765186 及其 UTF-8 用例的 14、14_2、13、13_2 号引脚分别命名为 `EH`、`EH_2`、`EH_3`、`EH_4`。C456012 的 7、7_2、7_3、7_4 号引脚按相同顺序命名。各组叠放副本应与基准引脚接入同一网络，VBUS 和 GND 保留同名 Power。
+- 重新导出 Library XML，并对每个用例运行验证包的 `compare`。比较会报告不可见的非 Power 引脚和 Package 内的非 Power 重名。

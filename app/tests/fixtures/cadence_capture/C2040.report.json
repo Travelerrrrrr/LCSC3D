@@ -96,6 +96,132 @@
     "part": "C2040",
     "domain": "symbol",
     "target": "capture",
+    "source_id": "gge489",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "57",
+      "electrical": "bidirectional",
+      "name": "GND"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge538",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "50",
+      "electrical": "bidirectional",
+      "name": "DVDD"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge552",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "49",
+      "electrical": "bidirectional",
+      "name": "IOVDD"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge601",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "42",
+      "electrical": "bidirectional",
+      "name": "IOVDD"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge671",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "33",
+      "electrical": "bidirectional",
+      "name": "IOVDD"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge748",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "23",
+      "electrical": "bidirectional",
+      "name": "DVDD"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge755",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "22",
+      "electrical": "bidirectional",
+      "name": "IOVDD"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge846",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "10",
+      "electrical": "bidirectional",
+      "name": "IOVDD"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "gge853",
+    "severity": "warning",
+    "code": "capture_power_by_name",
+    "message": "按引脚名识别为电源引脚",
+    "detail": {
+      "number": "1",
+      "electrical": "bidirectional",
+      "name": "IOVDD"
+    }
+  },
+  {
+    "part": "C2040",
+    "domain": "symbol",
+    "target": "capture",
     "source_id": "",
     "severity": "warning",
     "code": "capture_quantized",

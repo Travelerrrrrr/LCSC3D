@@ -73,6 +73,10 @@ class CaptureKitTests(unittest.TestCase):
         aliases, = [entry['detail']['aliases'] for entry in self.cases['C456012']['report']
                     if entry['code'] == 'capture_stacked_pins']
         self.assertEqual(aliases['7'], ['7_2', '7_3', '7_4'])
+        connector = self.cases['C2765186_utf8']['packages'][0]['pins']
+        self.assertEqual(connector, self.cases['C2765186']['packages'][0]['pins'])
+        self.assertEqual([(p['number'], p['name'], p['type']) for p in connector if p['name'].startswith('EH')],
+                         [('14', 'EH', 4), ('14_2', 'EH_2', 4), ('13', 'EH_3', 4), ('13_2', 'EH_4', 4)])
 
     def test_tcl_keeps_writes_in_results_and_tries_all_signatures(self):
         tclsh = shutil.which('tclsh')
@@ -176,6 +180,28 @@ if {![catch {source $runner} message] || ![string match "results already exists*
         self.assertEqual(status, 1)
         self.assertIn('1 differences', output)
         self.assertRegex(output, r'\| type\s+\|')
+
+    def test_compare_reports_illegal_pin_rules_even_when_the_export_matches_the_manifest(self):
+        tree = ET.parse(self.output / self.cases['edge']['xml'])
+        units = tree.findall('Package/LibPart')
+        second_unit = units[1].findall('NormalView/SymbolPinScalar/Defn')
+        second_unit[0].set('name', 'p5_2')  # Non-power collision across units.
+        second_unit[0].set('visible', '0')
+        second_unit[1].set('name', 'p2')  # Collision with a Power pin.
+        manifest = {'cases': {'edge': {'packages': kit.read_library(tree.getroot())}}}
+        output = io.StringIO()
+        with tempfile.TemporaryDirectory(dir=self.root) as temp:
+            export = Path(temp) / 'tampered.xml'
+            reference = Path(temp) / 'manifest.json'
+            tree.write(export, encoding='utf-8')
+            reference.write_text(json.dumps(manifest), encoding='utf-8')
+            with redirect_stdout(output):
+                status = kit.compare(reference, 'edge', export)
+        self.assertEqual(status, 1)
+        self.assertIn('3 differences', output.getvalue())
+        self.assertRegex(output.getvalue(), r'/8\s+\| invisible non-power pin\s+\| visible\s+\| hidden')
+        self.assertRegex(output.getvalue(), r'/8\s+\| duplicate non-power name\s+\| unique\s+\| p5_2')
+        self.assertRegex(output.getvalue(), r'/9\s+\| duplicate non-power name\s+\| unique\s+\| p2')
 
     def test_compare_accepts_and_reports_translations_and_export_metadata(self):
         tree = ET.parse(self.output / self.cases['C23922']['xml'])

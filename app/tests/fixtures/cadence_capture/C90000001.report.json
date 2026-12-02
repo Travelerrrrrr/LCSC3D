@@ -115,10 +115,11 @@
     "source_id": "pin-2",
     "severity": "warning",
     "code": "capture_hidden_power_pin",
-    "message": "隐藏电源引脚按无源引脚导出",
+    "message": "隐藏电源引脚在 Capture 中会按同名全局网络隐式连接",
     "detail": {
       "number": "2",
-      "electrical": "power"
+      "electrical": "power",
+      "name": "P2"
     }
   },
   {
@@ -158,6 +159,29 @@
     "detail": {
       "number": "6",
       "electrical": "no_connect"
+    }
+  },
+  {
+    "part": "C90000001",
+    "domain": "symbol",
+    "target": "capture",
+    "source_id": "",
+    "severity": "warning",
+    "code": "capture_pin_renamed",
+    "message": "重名的非电源引脚已加后缀",
+    "detail": {
+      "renamed": [
+        {
+          "number": "5_2",
+          "original": "P5",
+          "name": "P5_2"
+        },
+        {
+          "number": "5_3",
+          "original": "P5",
+          "name": "P5_3"
+        }
+      ]
     }
   },
   {

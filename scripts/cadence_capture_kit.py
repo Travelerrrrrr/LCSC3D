@@ -125,8 +125,12 @@ CIS 配置或用户库。将验证包完整解压到临时文件夹，在 Captur
    每组应能用一根线连接全部副本。执行 DRC/ERC，记录有关叠放或重叠引脚的任何警告。
    从 **Tools > Create Netlist > PCB Editor** 生成网表，确认 C2765186 的 13 和 13_2
    属于同一个网络，保存相关网表片段。
-6. 检查 edge 的隐藏及可见电源引脚。隐藏电源脚应显示为 Passive，且不会自动接入同名全局网络。
-   可见电源脚应为 Power。用网表检查并记录隐式连接或类型、可见性差异。
+6. 检查 edge 的隐藏及可见电源引脚。2 号引脚 P2 应为隐藏的 Power，并隐式接入全局网络 P2。
+   可见电源脚应为 Power，所有非电源脚应为可见。检查 C2040 的 IOVDD、DVDD 均为 Power，
+   C2765186（含 utf8）及 C456012 的 VBUS、GND 保留同名 Power，EH 及叠放副本依次命名
+   为 EH、EH_2、EH_3、EH_4。C23922 的重复 VDD、VSS 电源名应保留。
+   使用 Allegro netlister 生成网表，确认无 ORCAP-36047 和 ORCAP-36041 错误，并保存 P2
+   全局网络及以上引脚的网表片段。
 7. 检查 C2765186 属性值的 ASCII 转换效果，以及 C2765186_utf8 的中文属性值是否正常显示。
    两个用例的 `Library Licence` 都应完整显示中英文原文。记录乱码、缺字或截断位置并截图。
 8. 核对各器件的 `PCB Footprint` 属性是否等于 manifest 中 `pcbFootprint` 的 Allegro 名称，
@@ -294,6 +298,22 @@ def _compare_unit(location, expected, actual, differences):
                 differences.append((f'{location}/{number}', field, before, after))
 
 
+def _check_pin_rules(package, differences):
+    """Check whole-package pin rules independently of the reference manifest."""
+    power_names = {pin['name'].casefold() for pin in package['pins'] if pin['type'] == 7}
+    seen = set(power_names)
+    for pin in package['pins']:
+        if pin['type'] == 7:
+            continue
+        location = f"{package['name']}/{pin['unit']}/{pin['number']}"
+        if pin['visible'] == 0:
+            differences.append((location, 'invisible non-power pin', 'visible', 'hidden'))
+        name = pin['name'].casefold()
+        if name in seen:
+            differences.append((location, 'duplicate non-power name', 'unique', pin['name']))
+        seen.add(name)
+
+
 def compare(manifest, case, exported_xml):
     manifest = json.loads(Path(manifest).read_text('utf-8'))
     case_data = manifest['cases'][case]
@@ -301,6 +321,8 @@ def compare(manifest, case, exported_xml):
     actual = _unique_index(read_library(ET.parse(exported_xml).getroot()), lambda p: p['name'].casefold(),
                            'exported package')
     differences = []
+    for package in actual.values():
+        _check_pin_rules(package, differences)
     for name in sorted(expected.keys() | actual.keys()):
         if name not in expected:
             differences.append((actual[name]['name'], 'package', 'missing', 'present'))
