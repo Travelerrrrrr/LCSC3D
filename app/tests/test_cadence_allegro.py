@@ -10,6 +10,8 @@ import json
 import math
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -130,6 +132,7 @@ class CadenceTests(unittest.TestCase):
     def test_runtime_is_pinned_ascii_and_data_is_a_single_call(self):
         runtime = allegro.runtime_source()
         self.assertTrue(runtime.isascii())
+        self.assertNotIn(b'\r', runtime)
         self.assertEqual(hashlib.sha256(runtime).hexdigest(), RUNTIME_HASH)
         for part in ('C2040', 'C20197'):
             component, assets = official(part)
@@ -144,6 +147,46 @@ class CadenceTests(unittest.TestCase):
                 'skill load("lcsc3d_runtime.il")\n'
                 f'skill load("{package.name}.il")\n'
                 'exit\n').encode('ascii'))
+
+    def test_outputs_are_lf_only_and_bytes(self):
+        runtime_file = Path(allegro.__file__).with_name('cadence_runtime') / allegro.RUNTIME_FILE
+        self.assertEqual(runtime_file.read_bytes(), allegro.runtime_source())
+        component, assets = official('C2040')
+        package = allegro.build_package(component, model_assets=assets)
+        carriers = [package.data_il, allegro.report_json(package.report)]
+        artifacts, report = allegro.build_library([component], model_assets=assets)
+        for name, payload in artifacts.items():
+            self.assertIsInstance(payload, bytes, name)
+            if not name.endswith('.step'):
+                carriers.append(payload)
+        carriers.append(allegro.report_json(report))
+        for payload in carriers:
+            self.assertIsInstance(payload, bytes)
+            self.assertNotIn(b'\r', payload)
+        # A part number with line breaks must not leak a CR into the data file header.
+        hostile = replace(component, part='C\r\n2040')
+        self.assertNotIn(b'\r', allegro.build_package(hostile, model_assets=assets).data_il)
+
+    @unittest.skipUnless(shutil.which('git') and (CADENCE.parents[3] / '.git').exists(), 'needs a Git checkout')
+    def test_runtime_sha256_survives_a_crlf_checkout(self):
+        root = CADENCE.parents[3]
+        runtime = Path(allegro.__file__).with_name('cadence_runtime') / allegro.RUNTIME_FILE
+        relative = runtime.relative_to(root).as_posix()
+
+        def git(*arguments, cwd):
+            subprocess.run(['git', *arguments], cwd=cwd, check=True, capture_output=True)
+
+        with tempfile.TemporaryDirectory() as scratch:
+            clone = Path(scratch)
+            git('init', '-q', cwd=clone)
+            shutil.copy2(root / '.gitattributes', clone / '.gitattributes')
+            (clone / relative).parent.mkdir(parents=True)
+            (clone / relative).write_bytes(runtime.read_bytes())
+            git('add', '-A', cwd=clone)
+            git('-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-q', '-m', 'seed', cwd=clone)
+            (clone / relative).unlink()
+            git('-c', 'core.autocrlf=true', 'checkout', '-q', '--', '.', cwd=clone)
+            self.assertEqual(hashlib.sha256((clone / relative).read_bytes()).hexdigest(), RUNTIME_HASH)
 
     def test_golden_packages(self):
         regenerate = os.environ.get('LCSC3D_REGEN_CADENCE_GOLDEN') == '1'
