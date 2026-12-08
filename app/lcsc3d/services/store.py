@@ -56,6 +56,10 @@ class SessionExpired(StoreError):
     pass
 
 
+class _SearchAuthRequired(StoreError):
+    """The search endpoint rejected access to the catalog."""
+
+
 class CaptchaRequired(StoreError):
     def __init__(self, scene):
         super().__init__('请完成图片验证码后继续登录。')
@@ -475,6 +479,37 @@ def request_operation(url):
     return '商城请求'
 
 
+def _is_search_request(parsed):
+    return (parsed.hostname, parsed.path.rstrip('/')) in (
+        ('so.szlcsc.com', '/query/product'),
+        ('so.szlcsc.com', '/query/param/agg'),
+        ('list.szlcsc.com', '/category/product'),
+    )
+
+
+def _is_passport_login(parsed):
+    return parsed.hostname == 'passport.jlc.com' and (parsed.path == '/login' or parsed.path.startswith('/login/'))
+
+
+def _is_session_gate(parsed):
+    return (parsed.hostname in ('passport.jlc.com', 'member.szlcsc.com', 'cart-api.szlcsc.com', 'order-api.szlcsc.com')
+            or (parsed.hostname == 'www.szlcsc.com' and parsed.path.startswith('/cas/')))
+
+
+def _search_auth_error(request, final, reason, *, service_code=None):
+    # Redirect destinations can carry credentials in the URL. Only log known endpoint paths.
+    final_path = final.path if _is_search_request(final) else None
+    if _is_passport_login(final):
+        final_path = '/login'
+    log_event('WARNING', 'catalog.search_access_rejected', operation=request_operation(request.geturl()),
+              request_host=request.hostname, request_path=request.path,
+              final_host=final.hostname if final_path else None, final_path=final_path,
+              reason=reason, service_code=service_code if type(service_code) is int else None)
+    return _SearchAuthRequired(
+        '商城搜索接口被拒绝或要求重新鉴权，当前登录态可能仍有效。可稍后重试，或在网页加购或收藏后回到软件刷新下载。',
+        service_code=service_code)
+
+
 class MemorySession:
     """No file-backed cookie jar, account logging, automatic POST retries or disk cache."""
     def __init__(self):
@@ -483,15 +518,15 @@ class MemorySession:
         self.opener = self._build_opener(self._proxies)
         self.lock = threading.RLock()
 
-    def _build_opener(self, proxies):
-        return urllib.request.build_opener(
-            urllib.request.ProxyHandler({}),
-            urllib.request.HTTPCookieProcessor(self.cookies),
-            PooledHandler(proxies))
+    def _build_opener(self, proxies, *, send_cookies=True):
+        handlers = [urllib.request.ProxyHandler({}), PooledHandler(proxies)]
+        if send_cookies:
+            handlers.append(urllib.request.HTTPCookieProcessor(self.cookies))
+        return urllib.request.build_opener(*handlers)
 
     @traced('store.http', lambda self, url, **kw: {'host': network_target(url), 'operation': request_operation(url)})
     def request(self, url, *, method='GET', data=None, headers=None, cancelled=None, limit=8 * 1024 * 1024,
-                on_bytes=None):
+                on_bytes=None, send_cookies=True):
         check_cancelled(cancelled)
         operation = request_operation(url)
 
@@ -503,18 +538,25 @@ class MemorySession:
         request_headers = {'User-Agent': USER_AGENT, 'Accept': 'application/json,text/html,*/*',
                            'Referer': FAVORITES_URL, 'Cache-Control': 'no-cache'}
         request_headers.update(headers or {})
+        if not send_cookies:
+            request_headers = {key: value for key, value in request_headers.items()
+                               if key.lower() not in ('cookie', 'cookie2')}
         req = urllib.request.Request(url, data=data, headers=request_headers, method=method)
         with self.lock:
             check_cancelled(cancelled)
             try:
                 proxies = proxy_settings('store')
-                if proxies != self._proxies:
-                    self.opener = self._build_opener(proxies)
-                    self._proxies = proxies
+                if send_cookies:
+                    if proxies != self._proxies:
+                        self.opener = self._build_opener(proxies)
+                        self._proxies = proxies
+                    opener = self.opener
+                else:
+                    opener = self._build_opener(proxies, send_cookies=False)
                 started = time.monotonic()
                 log_event('DEBUG', 'store.request_started', operation=operation, method=method,
                           proxy_mode=proxy_mode('store'))
-                with self.opener.open(req, timeout=12) as response:
+                with opener.open(req, timeout=12) as response:
                     log_event('DEBUG', 'store.http_response', status=getattr(response, 'status', None))
                     chunks, size = io.BytesIO(), 0
                     total = None
@@ -545,6 +587,13 @@ class MemorySession:
                     return body, response.geturl()
             except urllib.error.HTTPError as exc:
                 exc.close()
+                request = urlsplit(url)
+                if _is_search_request(request):
+                    final = urlsplit(exc.geturl())
+                    if _is_passport_login(final):
+                        raise _search_auth_error(request, final, 'redirect_to_login') from None
+                    if exc.code == 401:
+                        raise _search_auth_error(request, final, 'http_401') from None
                 if exc.code == 401:
                     raise SessionExpired('商城登录已失效，请重新登录。') from None
                 failed(exc, f'服务器返回 HTTP {exc.code}，请稍后重试。')
@@ -591,7 +640,7 @@ class StoreClient:
         self._auth_keys = {}
         self._auth_expires = 0
 
-    def _json(self, url, *, payload=None, form=None, cancelled=None, headers=None):
+    def _json(self, url, *, payload=None, form=None, cancelled=None, headers=None, send_cookies=True):
         request_headers = {}
         body = None
         if payload is not None:
@@ -605,14 +654,24 @@ class StoreClient:
         request_headers.update(headers or {})
         if url.startswith(PASSPORT + '/api/cas/') and self._auth_keys:
             request_headers['secretkey'] = self._auth_keys['keyId']
+        options = {} if send_cookies else {'send_cookies': False}
         data, final_url = self.session.request(url, method='POST' if body is not None else 'GET', data=body,
-                                       headers=request_headers, cancelled=cancelled)
+                                              headers=request_headers, cancelled=cancelled, **options)
+        request = urlsplit(url)
         final = urlsplit(final_url)
-        if final.hostname == 'passport.jlc.com' and final.path.startswith('/login'):
-            raise SessionExpired('商城登录已失效，请重新登录。')
+        search = _is_search_request(request)
+        if _is_passport_login(final):
+            if search:
+                raise _search_auth_error(request, final, 'redirect_to_login')
+            if _is_session_gate(request):
+                raise SessionExpired('商城登录已失效，请重新登录。')
+            raise StoreError('商城返回了无法识别的数据，请重试。')
         try:
             result = json.loads(data)
         except (ValueError, UnicodeError):
+            if search and re.match(rb'\s*(?:<!doctype\s+html|<html|<head|<body|<form)\b',
+                                   data.removeprefix(b'\xef\xbb\xbf')[:1024], re.I):
+                raise _search_auth_error(request, final, 'html_response') from None
             raise StoreError('商城返回了无法识别的数据，请重试。') from None
         if not isinstance(result, dict):
             raise StoreError('商城返回了无法识别的数据，请重试。')
@@ -620,6 +679,8 @@ class StoreClient:
         log_event('DEBUG', 'store.response_parsed', operation=request_operation(url),
                   code=code if isinstance(code, int) and not isinstance(code, bool) else None,
                   data_type=type(result.get('data')).__name__)
+        if search and code == 411:
+            raise _search_auth_error(request, final, 'code_411', service_code=411)
         if self._auth_keys and url.startswith(PASSPORT + '/api/cas/'):
             try:
                 result = decode_login_values(result, self._auth_keys['privateHexKey'])
@@ -627,6 +688,8 @@ class StoreClient:
                 record_error(exc, 'login.response_decrypt_failed')
                 raise StoreError('登录响应校验失败，请刷新登录后重试。') from None
         if result.get('needLogin') or result.get('msg') in ('needLogin', '请先登录') or result.get('code') in (401, 10219):
+            if search:
+                raise _search_auth_error(request, final, 'login_required', service_code=code)
             raise SessionExpired('商城登录已失效，请重新登录。', service_code=result.get('code'))
         return result
 
@@ -866,8 +929,14 @@ class StoreClient:
         # The storefront accepts its native page size (30); size 100 returns null.
         url = STORE_SEARCH_URL if keyword else CATEGORY_PRODUCTS_URL
         origin = 'https://so.szlcsc.com' if keyword else 'https://list.szlcsc.com'
-        result = self._json(url, payload=payload, cancelled=cancelled,
-                            headers={'Origin': origin, 'Referer': origin + '/'})
+        headers = {'Origin': origin, 'Referer': origin + '/'}
+        try:
+            result = self._json(url, payload=payload, cancelled=cancelled, headers=headers)
+        except _SearchAuthRequired:
+            if url != STORE_SEARCH_URL:
+                raise
+            # Keyword search is read-only even though the endpoint uses POST.
+            result = self._json(url, payload=payload, cancelled=cancelled, headers=headers, send_cookies=False)
         return search_page_products(result, page, category=not keyword)
 
     @traced('catalog.search_page', lambda self, keyword, page=1, cancelled=None, **kw: {'page': page, 'query_length': len(keyword)}, level='INFO')
